@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use Q-EPISTEMIC, please cite it as below."
+type: software
+title: "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty"
+version: 0.0.1-dev
+date-released: 2026-12-21
+doi: "10.5281/zenodo.25484738"
+authors:
+  - family-names: Baladi
+    given-names: Samir
+    orcid: "https://orcid.org/0009-0003-8903-0029"
+    affiliation: "Ronin Institute / Rite of Renaissance"
+license: MIT
+repository-code: "https://github.com/gitdeeper17/q-epistemic"

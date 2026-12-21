@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "q-epistemic"
+version = "0.0.1.dev0"
+description = "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+{name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+]
+keywords = [
+"large language models",
+"quantum information",
+"identifiability",
+"epistemic reasoning",
+"measurement uncertainty",
+"scientific reasoning evaluation"
+]
+
+[project.urls]
+Homepage = "https://github.com/gitdeeper17/q-epistemic"
+Repository = "https://github.com/gitdeeper17/q-epistemic"
+"Bug Tracker" = "https://github.com/gitdeeper17/q-epistemic/issues"
+
+[tool.setuptools]
+packages = []
+
+[tool.setuptools.package-data]
+"" = [".md", ".txt", ".json", ".yaml", ".yml"]
