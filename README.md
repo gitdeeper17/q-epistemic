@@ -748,13 +748,3 @@ If you use Q-EPISTEMIC in your research, please cite:
 - **Code (analysis modules, tests):** MIT.
 
 ---
-
-<div align="center">
-
-**Q-EPISTEMIC v0.0.1**: epistemic limits of large language models under quantum measurement uncertainty.
-
-© 2026 Samir Baladi · Ronin Institute / Rite of Renaissance
-
-DOI: 10.5281/zenodo.25484738 · Figshare: 10.6084/m9.figshare.35458027 · OSF: 10.17605/OSF.IO/7SC5V · AsPredicted: jd3285 · PyPI: q-epistemic · ORCID: 0009-0003-8903-0029
-
-</div>
