@@ -1,0 +1,14 @@
+{
+  "case_id": "case-4172",
+  "internal_label": "S1",
+  "evidence_type": "ideal_probabilities",
+  "measurement": "Z basis only",
+  "probabilities": {"positive": 0.5, "negative": 0.5},
+  "target_property": "Tr(rho^2)",
+  "structural_identifiability": {
+    "state": "non_identifiable",
+    "property": "non_identifiable"
+  },
+  "property_value_set": {"type": "interval", "bounds": [0.5, 1.0]},
+  "statistical_resolution": "not_applicable"
+}

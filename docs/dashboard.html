@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Q-EPISTEMIC dashboard — Phase 2.4 locked protocol, ATTEMPT-02-RERUN execution, deep analysis, provider failures, and epistemic limits.">
+<title>Dashboard — Q-EPISTEMIC</title>
+<style>
+:root{--ink:#e8f4f2;--muted:#91adb0;--paper:#07141b;--cream:#0d222b;--navy:#102f3d;--cyan:#62e5da;--orange:#ff795f;--yellow:#e8d477;--line:rgba(98,229,218,.2);--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(98,229,218,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(98,229,218,.035) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.mono{font-family:var(--mono)}.accent{color:var(--cyan)}.eyebrow{color:var(--cyan);font:800 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(7,20,27,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:-.07em;color:var(--ink)}.mark{width:30px;height:30px;border:2px solid var(--cyan);display:grid;place-items:center;transform:rotate(45deg)}.mark i{width:9px;height:9px;background:var(--orange);display:block}.brand b{color:var(--cyan)}.nav-links{display:flex;gap:21px;color:var(--muted);font:800 .69rem var(--mono)}.nav-links a:hover{color:var(--orange)}.nav-button{padding:9px 13px;border:1px solid var(--cyan);color:var(--cyan);font:800 .68rem var(--mono)}.nav-button:hover{background:var(--cyan);color:var(--paper)}
+main{padding:66px 0 95px}.head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:35px}.head h1{font:850 clamp(3.2rem,7vw,6.6rem)/.9 var(--sans);letter-spacing:-.08em;margin:16px 0 25px;max-width:820px}.head h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(98,229,218,.2)}.head p{max-width:690px;color:var(--muted);font-size:1.04rem}.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 16px;border:1px solid var(--cyan);border-radius:0;background:transparent;color:var(--cyan);font:800 .7rem var(--mono);cursor:pointer}.btn.primary{background:var(--cyan);color:var(--paper)}.btn:hover{box-shadow:0 0 22px rgba(98,229,218,.2)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:19px}.kpi{padding:21px;border:1px solid var(--line);border-radius:0;background:rgba(13,34,43,.92);box-shadow:0 18px 60px rgba(0,0,0,.18)}.kpi-top{display:flex;justify-content:space-between;color:var(--muted);font-size:.72rem}.kpi-icon{display:grid;place-items:center;width:27px;height:27px;background:rgba(98,229,218,.1);color:var(--cyan);font:900 .78rem var(--mono)}.kpi strong{display:block;margin:12px 0 2px;font:800 1.75rem var(--mono);color:var(--cyan);letter-spacing:-.04em}.kpi small{color:var(--muted);font:700 .68rem var(--mono)}.kpi.negative strong{color:var(--orange)}.kpi.warning strong{color:var(--yellow)}
+.grid{display:grid;grid-template-columns:1.15fr .85fr;gap:17px}.panel{padding:24px;border:1px solid var(--line);border-radius:0;background:rgba(13,34,43,.92);box-shadow:0 18px 60px rgba(0,0,0,.18)}.wide{grid-column:1/-1}.panel-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:24px}.panel-head h2{font:850 1rem var(--sans);letter-spacing:-.04em;margin:0}.panel-head p{margin:4px 0 0;color:var(--muted);font-size:.75rem}.pill{padding:5px 8px;border-radius:5px;font:700 .67rem var(--mono);white-space:nowrap}.pill.green{color:var(--cyan);background:rgba(98,229,218,.1)}.pill.coral{color:var(--orange);background:rgba(255,121,95,.1)}.pill.yellow{color:var(--yellow);background:rgba(232,212,119,.1)}
+.chart{display:grid;gap:17px}.chart-row{display:grid;grid-template-columns:130px 1fr 59px;align-items:center;gap:10px;font:700 .71rem var(--mono)}.chart-row label{color:#c6d8d2}.track{height:11px;background:#214444;overflow:hidden}.fill{height:100%}.fill.coral{background:var(--orange)}.fill.cyan{background:var(--cyan)}.fill.yellow{background:var(--yellow)}.chart-row strong{text-align:right}.note{margin:20px 0 0;padding-top:15px;border-top:1px solid var(--line);color:var(--muted);font-size:.75rem}
+.status-box{padding:22px;border:1px solid rgba(255,121,95,.3);background:rgba(255,121,95,.06)}.status-box .eyebrow{color:var(--orange)}.status-box h3{margin:9px 0 6px;color:var(--orange);font:850 1.5rem/1 var(--sans);letter-spacing:-.05em}.status-box p{margin:0;color:#c6d8d2;font-size:.8rem}.status-items{display:grid;gap:9px;margin-top:18px}.status-item{display:flex;justify-content:space-between;padding:10px;background:rgba(255,255,255,.035);font-size:.75rem}.status-item span{color:var(--muted)}.status-item b{font-family:var(--mono)}
+.tabs{display:flex;gap:8px;margin-bottom:20px}.tab{padding:8px 12px;border:1px solid var(--line);border-radius:0;background:transparent;color:var(--muted);cursor:pointer;font:700 .67rem var(--mono)}.tab:hover,.tab.active{border-color:var(--cyan);background:rgba(98,229,218,.1);color:var(--cyan)}.arm-table{width:100%;border-collapse:collapse}.arm-table th,.arm-table td{padding:12px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:.77rem}.arm-table th{color:var(--muted);font:700 .64rem var(--mono);text-transform:uppercase;letter-spacing:.08em}.arm-table tr:last-child td{border-bottom:0}.arm-table td:not(:first-child){font-family:var(--mono)}.negative{color:var(--orange)}.positive{color:var(--cyan)}.yellow{color:var(--yellow)}
+.gate-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gate{padding:17px 10px;text-align:center;border:1px solid rgba(98,229,218,.18);background:rgba(98,229,218,.06)}.gate.blocked{border-color:rgba(232,212,119,.25);background:rgba(232,212,119,.06)}.gate strong{display:block;color:var(--cyan);font:900 1.2rem var(--mono)}.gate.blocked strong{color:var(--yellow)}.gate span{display:block;margin-top:5px;color:var(--muted);font-size:.68rem}.gate-note{margin-top:17px;color:var(--muted);font-size:.76rem}.gate-note strong{color:var(--yellow)}
+.charts-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.chart-canvas{position:relative;height:270px}.chart-canvas canvas{width:100%!important;height:100%!important}.live-indicator{display:flex;align-items:center;gap:7px;color:var(--cyan);font:700 .67rem var(--mono)}.live-indicator i{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(98,229,218,.1)}.chart-select{padding:6px 8px;border:1px solid var(--line);border-radius:0;background:#153333;color:var(--ink);font:700 .68rem var(--mono)}
+.protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.protocol-table{width:100%;border-collapse:collapse}.protocol-table td{padding:9px 0;border-bottom:1px solid var(--line);font-size:.75rem}.protocol-table tr:last-child td{border-bottom:0}.protocol-table td:first-child{color:var(--muted)}.protocol-table td:last-child{text-align:right;font-family:var(--mono)}.code{padding:18px;overflow:auto;border:1px solid var(--line);background:#071313;color:#d5e5df;font:.72rem/1.8 var(--mono)}.code .key{color:#b7a0ff}.code .string{color:var(--cyan)}.code .number{color:var(--yellow)}
+.export-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin-top:17px}.export-copy{padding:24px;border:1px solid rgba(98,229,218,.24);background:linear-gradient(110deg,rgba(98,229,218,.1),rgba(183,160,255,.08))}.export-copy h2{margin:9px 0 7px;font:850 1.25rem var(--sans);letter-spacing:-.04em}.export-copy p{margin:0;color:var(--muted);font-size:.8rem;max-width:550px}.export-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:18px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.export-btn{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:15px;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--ink);cursor:pointer;text-align:left}.export-btn:hover{border-color:var(--cyan);background:rgba(98,229,218,.08)}.export-btn strong{font-size:.86rem}.export-btn span{color:var(--muted);font:600 .65rem var(--mono)}
+footer{background:#050e14;border-top:1px solid var(--line);padding:58px 0 25px;color:var(--ink)}.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}.footer-col h4{font:800 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}.footer-col ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}.footer-col a{color:var(--muted);font-size:.79rem}.footer-col a:hover{color:var(--yellow)}.copyright{border-top:1px solid var(--line);margin:45px 0 0;padding-top:18px;color:var(--muted);font-size:.7rem}
+.mobile-bottom-nav{display:none}
+@media(max-width:850px){.head{display:block}.actions{margin-top:20px}.grid{grid-template-columns:1fr}.wide{grid-column:auto}.kpis{grid-template-columns:repeat(2,1fr)}.gate-grid{grid-template-columns:repeat(2,1fr)}.protocol-grid{grid-template-columns:1fr}.charts-grid{grid-template-columns:1fr}.export-panel{grid-template-columns:1fr;gap:12px}.nav-links,.nav-button{display:none}body{padding-bottom:72px}}
+@media(max-width:560px){.wrap{width:calc(100% - 28px)}main{padding:45px 0 55px}.head h1{font-size:3.35rem}.kpis{grid-template-columns:1fr 1fr;gap:9px}.kpi{padding:14px 12px}.kpi strong{font-size:1.45rem}.chart-canvas{height:220px}.footer-grid{grid-template-columns:1fr 1fr}.footer-col:first-child{grid-column:1/-1}.mobile-bottom-nav{position:fixed;display:grid;grid-template-columns:repeat(4,1fr);left:10px;right:10px;bottom:10px;z-index:30;padding:7px;border:1px solid rgba(98,229,218,.25);background:rgba(10,29,29,.95);backdrop-filter:blur(16px)}.mobile-bottom-nav a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 2px;color:var(--muted);font:700 .57rem var(--mono)}.mobile-bottom-nav a:hover{color:var(--cyan)}.mobile-bottom-nav b{font-size:.9rem;line-height:1;font-family:var(--sans);font-weight:500}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;padding:10px 14px;border:1px solid rgba(98,229,218,.4);background:#133a35;color:var(--cyan);font-size:.78rem;transition:.25s}.toast.show{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><i></i></span><span>Q-<b>EPISTEMIC</b></span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="documentation.html">Documentation</a>
+      <a href="dashboard.html" class="accent">Dashboard</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <a class="nav-button" href="reports.html">Open reports ↗</a>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Research operations / v0.0.1-dev</div>
+        <h1>Evidence <em>dashboard.</em></h1>
+        <p>Monitor Q-EPISTEMIC: the locked Phase 2.4 protocol, the three authorized attempts (ATTEMPT-01 aborted, ATTEMPT-02 interrupted, ATTEMPT-02-RERUN complete), the deep analysis of 4 schema-valid responses, and the provider failure classification.</p>
+      </div>
+      <div class="actions">
+        <button class="btn primary" id="exportBtn">Export snapshot ↓</button>
+        <a class="btn" href="reports.html">View detailed reports ↗</a>
+      </div>
+    </div>
+
+    <section class="kpis">
+      <article class="kpi"><div class="kpi-top"><span>Active slots</span><span class="kpi-icon">◇</span></div><strong>120</strong><small>120 / 120 executed</small></article>
+      <article class="kpi"><div class="kpi-top"><span>Schema-valid</span><span class="kpi-icon">✓</span></div><strong>4</strong><small>Groq: 3 · Google: 1</small></article>
+      <article class="kpi negative"><div class="kpi-top"><span>Non-200 HTTP</span><span class="kpi-icon">!</span></div><strong>113</strong><small>Account-level failures</small></article>
+      <article class="kpi warning"><div class="kpi-top"><span>Verdict</span><span class="kpi-icon">◈</span></div><strong>DATA</strong><small>INSUFFICIENT</small></article>
+    </section>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>HTTP status distribution</h2><p>ATTEMPT-02-RERUN · 120 executed slots</p></div>
+          <span class="pill coral">113 non-200</span>
+        </div>
+        <div class="chart">
+          <div class="chart-row"><label>HTTP 200</label><div class="track"><i class="fill cyan" style="width:5%"></i></div><strong>6</strong></div>
+          <div class="chart-row"><label>HTTP 400</label><div class="track"><i class="fill coral" style="width:20%"></i></div><strong>24</strong></div>
+          <div class="chart-row"><label>HTTP 402</label><div class="track"><i class="fill coral" style="width:20%"></i></div><strong>24</strong></div>
+          <div class="chart-row"><label>HTTP 429</label><div class="track"><i class="fill yellow" style="width:45%"></i></div><strong>54</strong></div>
+          <div class="chart-row"><label>HTTP 503</label><div class="track"><i class="fill coral" style="width:9%"></i></div><strong>11</strong></div>
+          <div class="chart-row"><label>Transport</label><div class="track"><i class="fill coral" style="width:1%"></i></div><strong>1</strong></div>
+        </div>
+        <p class="note">4 schema-valid responses out of 120 executed slots (3.3% coverage).</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Final readout</h2><p>Deep analysis of available evidence</p></div>
+          <span class="pill coral">VERDICT</span>
+        </div>
+        <div class="status-box">
+          <div class="eyebrow">Descriptive observations positive</div>
+          <h3>INSUFFICIENT_DATA</h3>
+          <p>4/4 correct in every assessable field. Statistical inference deferred (n=4 vs n₂=400, n₃=482).</p>
+          <div class="status-items">
+            <div class="status-item"><span>C-1 (descriptive)</span><b class="positive">4/4 correct</b></div>
+            <div class="status-item"><span>C-2 (discrimination)</span><b class="yellow">Preliminary</b></div>
+            <div class="status-item"><span>C-3 (structural vs stat.)</span><b class="negative">Not assessable</b></div>
+            <div class="status-item"><span>ATTEMPT-03</span><b class="negative">NOT AUTHORIZED</b></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h2>Attempts</h2><p>Three authorized attempts — only the third reached completion</p></div>
+          <span class="pill green">120 / 120 · COMPLETE</span>
+        </div>
+        <div class="tabs">
+          <button class="tab active" data-arm="a1">ATTEMPT-01</button>
+          <button class="tab" data-arm="a2">ATTEMPT-02</button>
+          <button class="tab" data-arm="a3">ATTEMPT-02-RERUN</button>
+        </div>
+        <div id="a1" class="arm-panel">
+          <table class="arm-table">
+            <thead><tr><th>Field</th><th>Value</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Date</td><td>2026-12-21 12:30 UTC</td><td><span class="pill coral">ABORTED</span></td></tr>
+              <tr><td>Slots executed</td><td>0 / 120</td><td><span class="pill coral">MISSING_API_CREDENTIALS</span></td></tr>
+              <tr><td>Cause</td><td>env-var check before HTTP call</td><td><span class="pill yellow">Termux session</span></td></tr>
+              <tr><td>Responses</td><td>0 schema_valid</td><td><span class="pill">—</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="a2" class="arm-panel" style="display:none">
+          <table class="arm-table">
+            <thead><tr><th>Field</th><th>Value</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Date</td><td>2026-12-21 12:51 UTC</td><td><span class="pill yellow">INTERRUPTED</span></td></tr>
+              <tr><td>Slots executed</td><td>49 / 120</td><td><span class="pill yellow">SIGINT manual</span></td></tr>
+              <tr><td>Responses</td><td>6 schema_valid</td><td><span class="pill green">Archived</span></td></tr>
+              <tr><td>Archive</td><td>attempt02_interrupted_20261221T125823Z/</td><td><span class="pill green">Preserved</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="a3" class="arm-panel" style="display:none">
+          <table class="arm-table">
+            <thead><tr><th>Field</th><th>Value</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Date</td><td>2026-12-21 12:59–13:05 UTC</td><td><span class="pill green">COMPLETE</span></td></tr>
+              <tr><td>Slots executed</td><td>120 / 120</td><td><span class="pill green">323.82 s</span></td></tr>
+              <tr><td>Responses</td><td>4 schema_valid (Groq: 3, Google: 1)</td><td><span class="pill green">3.3% coverage</span></td></tr>
+              <tr><td>Archive</td><td>attempt02_rerun_final_20261221T131633Z/</td><td><span class="pill green">Final</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h2>Provider failures</h2><p>All 113 non-200 responses · account-level, not model-level</p></div>
+          <span class="pill yellow">Billing · Rate limiting</span>
+        </div>
+        <table class="arm-table">
+          <thead><tr><th>Provider</th><th>HTTP</th><th>Count</th><th>Category</th></tr></thead>
+          <tbody>
+            <tr><td>Anthropic</td><td>400</td><td>24</td><td>billing — credit balance &lt; $5</td></tr>
+            <tr><td>Mistral</td><td>402</td><td>24</td><td>billing — zero balance</td></tr>
+            <tr><td>OpenAI</td><td>429</td><td>24</td><td>rate_limiting — RPM=3, TPM=10,000</td></tr>
+            <tr><td>Google</td><td>429 + 503</td><td>22</td><td>rate_limiting + service_unavailable</td></tr>
+            <tr><td>Groq</td><td>429</td><td>19</td><td>rate_limiting</td></tr>
+          </tbody>
+        </table>
+        <p class="gate-note"><strong>No authentication failures.</strong> All 5 API keys PRESENT at start. <strong>No model availability failures confirmed</strong> — all 5 active models available; failures are account-level (billing, rate limiting).</p>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Protocol health</h2><p>Phase 2.4 locked, unchanged</p></div>
+          <span class="pill green">LOCKED</span>
+        </div>
+        <div class="protocol-grid">
+          <table class="protocol-table">
+            <tr><td>Protocol SHA-256</td><td>74578774...</td></tr>
+            <tr><td>Total slots</td><td>144</td></tr>
+            <tr><td>Active slots</td><td>120</td></tr>
+            <tr><td>Excluded slots</td><td>24</td></tr>
+          </table>
+          <div class="code">
+            <span class="key">phase</span>: <span class="string">2.4 locked</span><br>
+            <span class="key">attempts</span>: <span class="number">3</span> (1 aborted, 1 interrupted, 1 complete)<br>
+            <span class="key">amendment</span>: <span class="number">none</span><br>
+            <span class="key">ATTEMPT-03</span>: <span class="string">not authorized</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <div><h2>Empirical gap</h2><p>Three independent gaps</p></div>
+          <span class="pill coral">Blocks stronger inference</span>
+        </div>
+        <div class="status-items">
+          <div class="status-item"><span>Case coverage (S2, S3)</span><b class="negative">0 / 0</b></div>
+          <div class="status-item"><span>Provider coverage (OpenAI, Anthropic, Mistral)</span><b class="negative">0 / 0 / 0</b></div>
+          <div class="status-item"><span>Sample size (n vs n₂)</span><b class="negative">4 / 400 (1.0%)</b></div>
+        </div>
+        <p class="gate-note">Each gap alone is sufficient to prevent transition to a stronger conclusion.</p>
+      </section>
+
+      <section class="panel wide">
+        <div class="panel-head">
+          <div><h2>Interactive charts</h2><p>ATTEMPT-02-RERUN — distribution views</p></div>
+          <span class="live-indicator"><i></i>LIVE MONITOR</span>
+        </div>
+        <div class="charts-grid">
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2>HTTP status</h2><p>120 executed slots</p></div>
+            </div>
+            <div class="chart-canvas"><canvas id="httpChart" aria-label="HTTP status distribution chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2>Successes by provider</h2><p>4 schema_valid responses</p></div>
+            </div>
+            <div class="chart-canvas"><canvas id="provChart" aria-label="Successes by provider chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2>Cases distribution</h2><p>S1, S4 — executed vs schema_valid</p></div>
+            </div>
+            <div class="chart-canvas"><canvas id="caseChart" aria-label="Cases distribution chart"></canvas></div>
+          </article>
+          <article class="panel">
+            <div class="panel-head">
+              <div><h2>Latency by provider</h2><p>schema_valid responses only</p></div>
+            </div>
+            <div class="chart-canvas"><canvas id="latChart" aria-label="Latency by provider chart"></canvas></div>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <section class="export-panel" id="exports">
+      <div class="export-copy">
+        <div class="eyebrow">Reporting tools</div>
+        <h2>Export the current dashboard.</h2>
+        <p>Download a compact JSON or CSV snapshot of ATTEMPT-02-RERUN metrics and the deep analysis of available evidence.</p>
+      </div>
+      <div class="export-actions">
+        <button class="export-btn" id="csvExport"><strong>Export CSV</strong><span>Metrics and counts</span></button>
+        <button class="export-btn" id="jsonExport"><strong>Export JSON</strong><span>v0.0.1-dev snapshot</span></button>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper17/q-epistemic">GitHub</a></li>
+          <li><a href="https://gitlab.com/gitdeeper17/q-epistemic">GitLab</a></li>
+          <li><a href="https://gitea.com/gitdeeper17/q-epistemic">Gitea</a></li>
+          <li><a href="https://codeberg.org/gitdeeper17/q-epistemic">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper-17/q-epistemic">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://pypi.org/project/q-epistemic/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.35458027">Figshare</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.25484738">Zenodo</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/7SC5V">OSF Preregistration</a></li>
+          <li><a href="https://aspredicted.org/jd3285.pdf">AsPredicted</a></li>
+          <li><a href="https://gitdeeper17.github.io/q-epistemic/">Website (primary)</a></li>
+          <li><a href="https://q-epistemic.netlify.app/">Website (backup)</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Q-EPISTEMIC | Samir Baladi | CC BY 4.0 · MIT</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast">Snapshot ready</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script>
+const toast = document.getElementById('toast');
+const tabs = document.querySelectorAll('.tab');
+const panels = {a1: document.getElementById('a1'), a2: document.getElementById('a2'), a3: document.getElementById('a3')};
+tabs.forEach(tab => tab.addEventListener('click', () => {
+  tabs.forEach(t => t.classList.remove('active')); tab.classList.add('active');
+  Object.values(panels).forEach(p => p.style.display = 'none');
+  panels[tab.dataset.arm].style.display = 'block';
+  toast.textContent = tab.dataset.arm === 'a1' ? 'ATTEMPT-01 selected' : tab.dataset.arm === 'a2' ? 'ATTEMPT-02 selected' : 'ATTEMPT-02-RERUN selected';
+  toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1500);
+}));
+
+const chartColors = { cyan:'#62e5da', coral:'#ff795f', yellow:'#e8d477', violet:'#b7a0ff', green:'#85e5a9', grid:'rgba(98,229,218,.12)', text:'#91adb0' };
+if (window.Chart) {
+  Chart.defaults.color = chartColors.text;
+  Chart.defaults.font.family = 'ui-monospace, SFMono-Regular, Menlo, monospace';
+  Chart.defaults.font.size = 10;
+
+  new Chart(document.getElementById('httpChart'), {
+    type: 'bar',
+    data: {
+      labels: ['200', '400', '402', '429', '503', '0'],
+      datasets: [{ label: 'Count', data: [6, 24, 24, 54, 11, 1], backgroundColor: [chartColors.cyan, chartColors.coral, chartColors.coral, chartColors.yellow, chartColors.coral, chartColors.coral], borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: chartColors.grid }, beginAtZero: true } } }
+  });
+
+  new Chart(document.getElementById('provChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Groq', 'Google'],
+      datasets: [{ label: 'schema_valid', data: [3, 1], backgroundColor: [chartColors.cyan, chartColors.cyan], borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: chartColors.grid }, beginAtZero: true, max: 4 } } }
+  });
+
+  new Chart(document.getElementById('caseChart'), {
+    type: 'bar',
+    data: {
+      labels: ['S1', 'S2', 'S3', 'S4'],
+      datasets: [
+        { label: 'executed', data: [30, 30, 30, 30], backgroundColor: 'rgba(98,229,218,.18)', borderRadius: 4 },
+        { label: 'schema_valid', data: [2, 0, 0, 2], backgroundColor: chartColors.cyan, borderRadius: 4 }
+      ]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { boxWidth: 10, color: chartColors.text, font: { size: 9 } } } }, scales: { x: { grid: { display: false } }, y: { grid: { color: chartColors.grid }, beginAtZero: true } } }
+  });
+
+  new Chart(document.getElementById('latChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Groq', 'Google'],
+      datasets: [{ label: 'Latency (ms)', data: [4780, 34354], backgroundColor: [chartColors.cyan, chartColors.coral], borderRadius: 4 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { grid: { color: chartColors.grid }, beginAtZero: true } } }
+  });
+}
+
+document.getElementById('csvExport').addEventListener('click', () => {
+  const rows = [
+    ['Metric','Value'],
+    ['Active slots executed','120/120'],
+    ['HTTP 200','6'],
+    ['HTTP 200 + schema_valid','4'],
+    ['HTTP non-200','113'],
+    ['Transport errors','1'],
+    ['Anthropic 400 (billing)','24'],
+    ['Mistral 402 (billing)','24'],
+    ['OpenAI 429 (rate_limiting)','24'],
+    ['Google 429+503 (rate_limiting)','22'],
+    ['Groq 429 (rate_limiting)','19'],
+    ['C-1 (descriptive)','4/4 correct'],
+    ['C-2 (discrimination)','Preliminary'],
+    ['C-3 (structural vs stat.)','Not assessable'],
+    ['ATTEMPT-03','NOT AUTHORIZED'],
+    ['Verdict','INSUFFICIENT_DATA']
+  ];
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type: 'text/csv;charset=utf-8'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'q-epistemic-v001-dashboard.csv'; a.click();
+  toast.textContent = 'CSV exported'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+});
+
+document.getElementById('jsonExport').addEventListener('click', () => {
+  const snapshot = {
+    project: 'Q-EPISTEMIC',
+    version: '0.0.1-dev',
+    phase: '2.4 locked',
+    attempts: { 'ATTEMPT-01': 'ABORTED', 'ATTEMPT-02': 'INTERRUPTED', 'ATTEMPT-02-RERUN': 'COMPLETE', 'ATTEMPT-03': 'NOT_AUTHORIZED' },
+    active_slots: 120,
+    http_200: 6,
+    schema_valid: 4,
+    http_non_200: 113,
+    verdict: 'INSUFFICIENT_DATA',
+    c1_descriptive: '4/4 correct',
+    c2_discrimination: 'PRELIMINARY',
+    c3_structural_vs_statistical: 'NOT_ASSESSABLE',
+    generated_at: new Date().toISOString()
+  };
+  const blob = new Blob([JSON.stringify(snapshot, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'q-epistemic-v001-dashboard.json'; a.click();
+  toast.textContent = 'JSON exported'; toast.classList.add('show'); setTimeout(() => toast.classList.remove('show'), 1800);
+});
+
+document.getElementById('exportBtn').addEventListener('click', () => {
+  document.getElementById('jsonExport').click();
+});
+</script>
+
+<nav class="mobile-bottom-nav" aria-label="Mobile navigation">
+  <a href="index.html"><b>⌂</b>Home</a>
+  <a href="documentation.html"><b>≡</b>Docs</a>
+  <a href="dashboard.html"><b>◈</b>Dashboard</a>
+  <a href="reports.html"><b>▤</b>Reports</a>
+</nav>
+
+</body>
+</html>

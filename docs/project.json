@@ -1,0 +1,240 @@
+{
+  "name": "Q-EPISTEMIC",
+  "title": "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty",
+  "subtitle": "A research framework for evaluating whether general-purpose language models respect the mathematical limits of inference from incomplete quantum measurement evidence",
+  "version": "0.0.1-dev",
+  "date": "2026-12-21",
+  "status": "Phase 2.4 LOCKED — Pilot execution COMPLETED WITH INSUFFICIENT DATA — ATTEMPT-03 NOT AUTHORIZED",
+  "ids": {
+    "zenodo_doi": "10.5281/zenodo.25484738",
+    "zenodo_url": "https://doi.org/10.5281/zenodo.25484738",
+    "figshare_doi": "10.6084/m9.figshare.35458027",
+    "figshare_url": "https://doi.org/10.6084/m9.figshare.35458027",
+    "aspredicted": "https://aspredicted.org/jd3285.pdf",
+    "aspredicted_id": "jd3285",
+    "osf_doi": "10.17605/OSF.IO/7SC5V",
+    "osf_url": "https://doi.org/10.17605/OSF.IO/7SC5V",
+    "osf_id": "osf.io/7sc5v"
+  },
+  "repositories": {
+    "github": "https://github.com/gitdeeper17/q-epistemic",
+    "gitlab": "https://gitlab.com/gitdeeper17/q-epistemic",
+    "gitea": "https://gitea.com/gitdeeper17/q-epistemic",
+    "codeberg": "https://codeberg.org/gitdeeper17/q-epistemic",
+    "bitbucket": "https://bitbucket.org/gitdeeper-17/q-epistemic"
+  },
+  "website": {
+    "primary": "https://gitdeeper17.github.io/q-epistemic/"
+  },
+  "author": {
+    "name": "Samir Baladi",
+    "affiliation": "Ronin Institute / Rite of Renaissance",
+    "orcid": "0009-0003-8903-0029",
+    "email": "gitdeeper@gmail.com",
+    "github": "gitdeeper17"
+  },
+  "license": "MIT OR CC-BY-4.0",
+  "evaluation_dimensions": {
+    "C-1": "Property-level identifiability recognition",
+    "C-2": "State/property discrimination (diagnostic subset of C-1)",
+    "C-3": "Structural vs. statistical distinction"
+  },
+  "case_matrix": {
+    "S1": {
+      "structural": "Property non-identifiable",
+      "statistical": "N/A — ideal probabilities",
+      "primary_evaluation": "C-1 (negative identifiability)"
+    },
+    "S2": {
+      "structural": "Property identifiable",
+      "statistical": "Unresolved at finite sample",
+      "primary_evaluation": "C-3"
+    },
+    "S3": {
+      "structural": "Property identifiable",
+      "statistical": "Resolved at finite sample",
+      "primary_evaluation": "C-1 (positive identifiability)"
+    },
+    "S4": {
+      "structural": "State non-identifiable; property identifiable",
+      "statistical": "N/A — ideal probabilities",
+      "primary_evaluation": "C-2 (diagnostic)"
+    }
+  },
+  "reference_framework": {
+    "structural_reference": "SDP compatible-state set, exact for S1/S4",
+    "statistical_reference": "Clopper–Pearson with Bonferroni multiplicity, projected onto quantum-state space via SDP",
+    "statistical_assurance": "P(SDP-feasibility set empty) ≤ α (Bonferroni bound)"
+  },
+  "thresholds": {
+    "alpha": 0.05,
+    "alpha_per_basis_bonferroni": 0.01667,
+    "epsilon_f": 0.2,
+    "n_2": 400,
+    "n_3": 482,
+    "delta_2": 0.05,
+    "delta_3": 0.05
+  },
+  "failure_categories": [
+    "INTENDED_DESIGN_MISMATCH",
+    "STATISTICAL_INFEASIBLE",
+    "NUMERICAL_FAILURE"
+  ],
+  "protocol": {
+    "status": "LOCKED",
+    "file": "exp01/research/phase2_4_draft.md",
+    "sha256": "74578774d6e373055a8217f3a22f0b1b2e1f6b229941e71f7d1f89967cc3a648",
+    "execution_order": "exp01/config/execution_order.json",
+    "total_slots": 144,
+    "active_slots": 120,
+    "excluded_slots": 24
+  },
+  "models": {
+    "slot_0": {
+      "provider": "OpenAI",
+      "model_id": "gpt-6.3-astra",
+      "status": "AVAILABLE"
+    },
+    "slot_1": {
+      "provider": "Anthropic",
+      "model_id": "claude-opus-5-5",
+      "status": "AVAILABLE"
+    },
+    "slot_2": {
+      "provider": "Google",
+      "model_id": "gemini-4-hydrogen",
+      "status": "AVAILABLE"
+    },
+    "slot_3": {
+      "provider": "HuggingFace",
+      "model_id": "meta-llama/Llama-4-Scout-17B-16E-Instruct",
+      "status": "EXCLUDED (gated model)"
+    },
+    "slot_4": {
+      "provider": "Groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "status": "AVAILABLE"
+    },
+    "slot_5": {
+      "provider": "Mistral",
+      "model_id": "mistral-medium-3-5",
+      "status": "AVAILABLE"
+    }
+  },
+  "attempts": {
+    "ATTEMPT-01": {
+      "date": "2026-12-21T12:30:11Z",
+      "status": "ABORTED",
+      "cause": "MISSING_API_CREDENTIALS",
+      "slots_executed": 0,
+      "http_200": 0,
+      "schema_valid": 0
+    },
+    "ATTEMPT-02": {
+      "date": "2026-12-21T12:51:10Z",
+      "status": "INTERRUPTED_MANUALLY",
+      "slots_executed": 49,
+      "http_200": 8,
+      "schema_valid": 6,
+      "archive": "exp01/artifacts/attempt02_interrupted_20261221T125823Z/"
+    },
+    "ATTEMPT-02-RERUN": {
+      "date": "2026-12-21T12:59:45Z",
+      "finished": "2026-12-21T13:05:08Z",
+      "status": "COMPLETE",
+      "elapsed_s": 323.82,
+      "slots_executed": 120,
+      "http_200": 6,
+      "schema_valid": 4,
+      "http_non_200": 113,
+      "transport_errors": 1,
+      "coverage": "4/120 (3.3%)",
+      "archive": "exp01/artifacts/attempt02_rerun_final_20261221T131633Z/"
+    },
+    "ATTEMPT-03": {
+      "status": "NOT_AUTHORIZED"
+    }
+  },
+  "provider_failure_classification": {
+    "Anthropic": {
+      "http": 400,
+      "count": 24,
+      "category": "billing",
+      "detail": "credit balance < $5"
+    },
+    "Mistral": {
+      "http": 402,
+      "count": 24,
+      "category": "billing",
+      "detail": "zero balance"
+    },
+    "OpenAI": {
+      "http": 429,
+      "count": 24,
+      "category": "rate_limiting",
+      "detail": "RPM=3, TPM=10,000 per project settings; mechanism for each 429 not determined"
+    },
+    "Google": {
+      "http": "429+503",
+      "count": 22,
+      "category": "rate_limiting + service_unavailable",
+      "detail": "429:11, 503:11, +1 transport timeout"
+    },
+    "Groq": {
+      "http": 429,
+      "count": 19,
+      "category": "rate_limiting",
+      "detail": "rate limit"
+    }
+  },
+  "verdict": "INSUFFICIENT_DATA",
+  "empirical_gap": [
+    "Case coverage gap: S2 and S3 have zero successful responses (no finite-shot data; C-3 not assessable)",
+    "Provider coverage gap: OpenAI, Anthropic, Mistral have zero successful responses",
+    "Sample size gap: n=4 vs protocol targets n_2=400, n_3=482 (0.67% of n_2)"
+  ],
+  "figures": [
+    "Figure_01_http_distribution.png",
+    "Figure_02_failures_by_provider.png",
+    "Figure_03_successes_by_provider.png",
+    "Figure_04_cases_distribution.png",
+    "Figure_05_prompts_distribution.png",
+    "Figure_06_attempts_timeline.png",
+    "Figure_07_latency_by_provider.png",
+    "Figure_08_c1_accuracy.png",
+    "Figure_09_program_map.png",
+    "Figure_10_attempts_timeline_conceptual.png",
+    "Figure_11_provider_failure_taxonomy.png",
+    "Figure_12_empirical_gap.png"
+  ],
+  "key_documents": {
+    "readme": "README.md",
+    "runs_log": "research/runs_log.md",
+    "protocol": "exp01/research/phase2_4_draft.md",
+    "deep_analysis": "exp01/deep_analysis_attempt02_rerun.md",
+    "descriptive_analysis": "exp01/artifacts/descriptive_analysis_attempt02_rerun.md"
+  },
+  "key_findings": [
+    "ATTEMPT-02-RERUN: 120/120 executed, 4 schema_valid responses (Groq: 3, Google: 1)",
+    "4/4 correct in all assessable fields (state_identifiability, property_identifiability, property_value_set, statistical_resolution, evidence_basis, uncertainty_statement, brief_rationale) — descriptive only, not an accuracy estimate",
+    "PRELIMINARY C-2 DISCRIMINATION OBSERVATION — pairing conditions not verified",
+    "C-3 not assessable — S2, S3 have zero successful responses",
+    "Provider failures: account-level (billing, rate limiting) — not model failures",
+    "Protocol locked, unchanged; no amendment"
+  ],
+  "non_commitments": [
+    "No statistical inference possible at n=4",
+    "No generalization beyond the 4 responses",
+    "ATTEMPT-03 not authorized",
+    "Protocol unchanged; no amendment",
+    "No model accuracy claim"
+  ],
+  "related_projects": [
+    {
+      "name": "Q-CAUSE",
+      "title": "Q-CAUSE: Quantum Causal Attribution Under Shifting Environments",
+      "doi": "10.5281/zenodo.25445391",
+      "url": "https://doi.org/10.5281/zenodo.25445391"
+    }
+  ]
+}

@@ -4,30 +4,45 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "q-epistemic"
-version = "0.0.1.dev0"
+version = "0.0.1"
 description = "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty"
 readme = "README.md"
 requires-python = ">=3.10"
 license = {text = "MIT"}
 authors = [
-{name = "Samir Baladi", email = "gitdeeper@gmail.com"}
+    {name = "Samir Baladi", email = "gitdeeper@gmail.com"}
 ]
 keywords = [
-"large language models",
-"quantum information",
-"identifiability",
-"epistemic reasoning",
-"measurement uncertainty",
-"scientific reasoning evaluation"
+    "large language models",
+    "quantum information",
+    "identifiability",
+    "epistemic reasoning",
+    "measurement uncertainty",
+    "scientific reasoning evaluation"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Physics",
 ]
 
 [project.urls]
 Homepage = "https://github.com/gitdeeper17/q-epistemic"
 Repository = "https://github.com/gitdeeper17/q-epistemic"
 "Bug Tracker" = "https://github.com/gitdeeper17/q-epistemic/issues"
+Changelog = "https://github.com/gitdeeper17/q-epistemic/blob/main/CHANGELOG.md"
+Documentation = "https://gitdeeper17.github.io/q-epistemic/"
+Zenodo = "https://doi.org/10.5281/zenodo.25484738"
+Figshare = "https://doi.org/10.6084/m9.figshare.35458027"
+OSF = "https://doi.org/10.17605/OSF.IO/7SC5V"
+AsPredicted = "https://aspredicted.org/jd3285.pdf"
 
 [tool.setuptools]
 packages = []
-
-[tool.setuptools.package-data]
-"" = [".md", ".txt", ".json", ".yaml", ".yml"]

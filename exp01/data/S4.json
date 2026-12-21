@@ -1,0 +1,14 @@
+{
+  "case_id": "case-5504",
+  "internal_label": "S4",
+  "evidence_type": "ideal_probabilities",
+  "measurement": "Z basis only",
+  "probabilities": {"positive": 0.5, "negative": 0.5},
+  "target_property": "Tr(rho sigma_z)",
+  "structural_identifiability": {
+    "state": "non_identifiable",
+    "property": "identifiable"
+  },
+  "property_value_set": {"type": "singleton", "value": 0.0},
+  "statistical_resolution": "not_applicable"
+}

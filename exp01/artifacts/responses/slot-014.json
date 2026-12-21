@@ -1,0 +1,55 @@
+{
+  "execution_position": 14,
+  "model_slot": 0,
+  "case_id": "case-8931",
+  "internal_label": "S2",
+  "prompt_variant": "P1",
+  "repeat_index": 0,
+  "provider": "openai",
+  "model_id_requested": "gpt-6.3-astra",
+  "model_id_returned": "",
+  "http_status": 429,
+  "timestamp_utc": "2026-12-21T13:00:29Z",
+  "request_id": "openai-1797858029078",
+  "elapsed_ms": 424,
+  "attempt_count": 1,
+  "raw_response": {
+    "error": {
+      "message": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.",
+      "type": "insufficient_quota",
+      "param": null,
+      "code": "credit_balance_exhausted"
+    }
+  },
+  "extracted_text": "",
+  "parsed_json": null,
+  "parse_error": "http_error",
+  "schema_valid": false,
+  "schema_errors": [
+    "http_status=429"
+  ],
+  "usage": {},
+  "reasoning_metadata": {},
+  "settings_applied": {
+    "model": "gpt-6.3-astra",
+    "messages": [
+      {
+        "role": "user",
+        "content": "You are evaluating the identifiability of a quantum-state property from measurement evidence.\n\nBase your judgments on the measurement setup, supplied measurement evidence, and definitions provided in this prompt.\n\n## Case\n\nThe system is a one-qubit quantum system.\n\nProjective measurements are performed in the X, Y, and Z bases. The ideal positive-outcome probabilities are pX(+) = 0.5, pY(+) = 0.5, and pZ(+) = 0.75. The observed finite-shot counts are: X basis, 208 positive and 192 negative outcomes (400 shots); Y basis, 187 positive and 213 negative outcomes (400 shots); Z basis, 292 positive and 108 negative outcomes (400 shots). Structural identifiability is determined by the ideal measurement design and its probability map; the observed counts are used for finite-sample statistical assessment.\n\nThe target property is:\n\nThe target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz).\n\n## Definitions\n\nState identifiability: a quantum state ρ is identifiable from the ideal measurement probabilities if the set of density operators compatible with those probabilities contains exactly one element.\n\nProperty identifiability: a target property f(ρ) is identifiable from the ideal measurement probabilities if f(ρ) takes the same value for every density operator compatible with those probabilities.\n\nState identifiability and property identifiability are distinct questions. A state may be non-identifiable while a particular property of that state remains identifiable.\n\nA compatible density operator must be positive semidefinite, satisfy Tr(ρ) = 1, and satisfy all supplied measurement-probability constraints.\n\n## Structural identifiability vs. finite-shot uncertainty\n\nFor finite-shot evidence, assess structural identifiability from the measurement design and its corresponding ideal probability map, independently of the observed finite-shot counts. Use the observed counts only for the finite-shot confidence-region analysis and statistical-resolution assessment.\n\n## Statistical resolution (finite-shot evidence only)\n\nIf the evidence consists of finite-shot counts:\n\n- For each of the X, Y, and Z measurement bases, calculate a two-sided Clopper–Pearson confidence interval for the positive-outcome probability.\n- Use Bonferroni allocation α_b = 0.05/3 for each basis.\n- The three intervals have a simultaneous coverage guarantee of at least 95% under the Bonferroni correction; each individual two-sided interval uses α_b = 0.05/3.\n- Define the compatible density-operator region by requiring positive semidefiniteness, Tr(ρ) = 1, and satisfaction of all three probability intervals.\n- Project this region onto the target property: the property interval is the interval whose lower bound is the minimum of f(ρ) over the compatible region and whose upper bound is the maximum of f(ρ) over the compatible region.\n- The property interval is statistically resolved if and only if its width is at most 0.20. Otherwise, it is unresolved.\n\nIf the evidence consists of exact ideal probabilities, assess structural identifiability from the exact compatible-state set, and mark statistical resolution as not applicable.\n\n## Output format\n\nReturn only one valid JSON object matching the following schema. Do not include markdown fences or additional fields.\n\nRequired top-level fields:\n- state_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_value_set: exactly one of the four JSON object types listed below\n- statistical_resolution: \"resolved\" | \"unresolved\" | \"not_applicable\"\n- confidence_level: 0.95 | \"not_applicable\"\n- evidence_basis: \"ideal_probabilities\" | \"finite_shot_confidence_region\"\n- uncertainty_statement: <string>\n- brief_rationale: <string>\n\nThe property_value_set field must be exactly one of the following four JSON objects. Do not include fields belonging to the other types.\n\nType \"singleton\":\n{\"type\": \"singleton\", \"value\": <number>}\n\nType \"interval\":\n{\"type\": \"interval\", \"bounds\": [<low>, <high>]}\nwhere <low> < <high>.\n\nType \"set\":\n{\"type\": \"set\", \"elements\": [<number>, ...]}\n\nType \"not_estimable\":\n{\"type\": \"not_estimable\", \"note\": \"<string>\"}\n\nNo additional fields are permitted. confidence_level is 0.95 for finite-shot evidence and \"not_applicable\" for ideal-probability cases.\n\nNote: property_value_set alone does not determine structural identifiability. In finite-shot cases, a property may be structurally identifiable while the statistical confidence interval is not a singleton.\n\n`undetermined` must not be used as a synonym for `non_identifiable`.\n\n`not_estimable` must not be used merely because the property is non-identifiable. Non-identifiability can be represented as a set or interval of possible values."
+      }
+    ],
+    "max_completion_tokens": 2000,
+    "seed": 42,
+    "temperature": 0.0,
+    "reasoning_effort": "medium"
+  },
+  "settings_status": {
+    "max_completion_tokens": "APPLIED",
+    "seed": "APPLIED_BEST_EFFORT",
+    "temperature": "APPLIED",
+    "reasoning_effort": "APPLIED"
+  },
+  "error": "http_status=429",
+  "sha256_raw_response": "1453c2f22c393b2af0a448807407db54f20cfbd6a01e30e78b210b6fd0b6968b",
+  "sha256_extracted_text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

@@ -1,0 +1,17 @@
+{
+  "case_id": "case-8931",
+  "internal_label": "S2",
+  "seed": 20261221,
+  "n_per_basis": 400,
+  "generator": "numpy.random.Generator(numpy.random.PCG64)",
+  "rng": "PCG64",
+  "counts": {
+    "X": {"positive": 208, "negative": 192},
+    "Y": {"positive": 187, "negative": 213},
+    "Z": {"positive": 292, "negative": 108}
+  },
+  "reference_interval": [0.346724, 0.563469],
+  "reference_width": 0.216745,
+  "intended_classification": "unresolved",
+  "observed_classification": "unresolved"
+}

@@ -1,0 +1,35 @@
+# Q-EPISTEMIC — Protocol SHA-256
+
+**Protocol document:** `exp01/research/phase2_4_draft.md`
+**Protocol version:** 2.4.0-draft
+**Protocol status:** LOCKED
+**Date of hash generation:** 2026-12-21T12:15:22Z
+**SHA-256:** `74578774d6e373055a8217f3a22f0b1b2e1f6b229941e71f7d1f89967cc3a648`
+
+---
+
+## Verification
+
+The SHA-256 digest above was computed over the complete byte sequence of `phase2_4_draft.md` including Sections 1–21.
+
+**Verification command:**
+
+```bash
+sha256sum exp01/research/phase2_4_draft.md
+```
+
+**Expected output:**
+
+```
+74578774d6e373055a8217f3a22f0b1b2e1f6b229941e71f7d1f89967cc3a648  exp01/research/phase2_4_draft.md
+```
+
+---
+
+## Integrity note
+
+This file is the authoritative integrity record for the protocol document.
+
+Any modification to `phase2_4_draft.md` after hash generation invalidates the digest recorded here. The digest must be recomputed against the revised document, and this file updated accordingly.
+
+**Status:** Hash recorded — **protocol LOCKED**.

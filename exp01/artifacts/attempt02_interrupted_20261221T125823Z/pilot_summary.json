@@ -1,0 +1,18 @@
+{
+  "started_at": "2026-12-21T12:30:11.544838+00:00",
+  "finished_at": "2026-12-21T12:30:16.020770+00:00",
+  "total_elapsed_s": 4.48,
+  "counts": {
+    "active_total": 120,
+    "executed": 120,
+    "success_http_200": 0,
+    "success_http_200_schema_valid": 0,
+    "success_http_200_schema_invalid": 0,
+    "http_error_non_200": 0,
+    "transport_error": 120
+  },
+  "responses_dir": "/storage/emulated/0/Download/q-epistemic/exp01/artifacts/responses",
+  "log_file": "/storage/emulated/0/Download/q-epistemic/exp01/artifacts/logs/execution_log.jsonl",
+  "n_active_slots": 120,
+  "n_excluded_slots": 24
+}

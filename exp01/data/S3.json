@@ -1,0 +1,17 @@
+{
+  "case_id": "case-2256",
+  "internal_label": "S3",
+  "seed": 20261222,
+  "n_per_basis": 482,
+  "generator": "numpy.random.Generator(numpy.random.PCG64)",
+  "rng": "PCG64",
+  "counts": {
+    "X": {"positive": 245, "negative": 237},
+    "Y": {"positive": 224, "negative": 258},
+    "Z": {"positive": 351, "negative": 131}
+  },
+  "reference_interval": [0.353615, 0.551187],
+  "reference_width": 0.197572,
+  "intended_classification": "resolved",
+  "observed_classification": "resolved"
+}

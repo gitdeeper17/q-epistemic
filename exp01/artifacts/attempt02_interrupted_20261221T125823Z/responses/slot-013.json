@@ -1,0 +1,92 @@
+{
+  "execution_position": 13,
+  "model_slot": 2,
+  "case_id": "case-8931",
+  "internal_label": "S2",
+  "prompt_variant": "P1",
+  "repeat_index": 1,
+  "provider": "google",
+  "model_id_requested": "gemini-4-hydrogen",
+  "model_id_returned": "gemini-4-hydrogen",
+  "http_status": 200,
+  "timestamp_utc": "2026-12-21T12:51:26Z",
+  "request_id": "google-1797857486723",
+  "elapsed_ms": 7519,
+  "attempt_count": 1,
+  "raw_response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": ""
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "MAX_TOKENS",
+        "index": 0,
+        "continuationToken": "AVjVB3ulMz4zJCiAdhfGY87JcOLvMkzimVcS/wToVwoSp8jphyxnnmQsxClOW75zuvPEMAmy2jHBjV9uZrPap2/vONaGlTJInzo0pSJPTnbgtyQ/rpjDunrp9nOCOSkd5k8vQADwbL6/PfiGEiEBkUAj1GRwlNu2d557bhAbrxnu6cRYiyikIYt5xyx0A76FcSiDm++6TnQhMFQSr0UBwenCj+6FKU1Lit4u89erm0RGGscOXm+Wf3lYYhRDT2L4+RMQSGokC/GA53Nl2IRc5LJQ3Zgtr59ZYR5ZJnXhoeZnjcWCyY66sPk6HVsCRitItEqz/87UoiUOg4lXh0zECP1tIOTQqEf/qHKD6dgaHahjBYrTDARsLT9jU7PI2lStwMKj9w96YcAR11f58RFiqPJXi70LTIUdPdqJ6P3yCu1fC8CKzWrunH9NVv1hDaCUY4RrnRihe+1LlGkrOJYLdAS17f5Z5fX4Yv4gFH4tEnVZZ/awg4VLiMgpZBWLwKWbgto7xfPmTnAbhKicFrD/iztPjhIok/A3sFQE2jQr+FO276W6uBDor7fIKFNZ2Loq7ChfQ3U1FAL7YclYmrzy7mIuj+ari8KdpjKy3mpLc6523+au0m+7lk3gnD1uRPjA3Gl34fkMX1JaPLtj9MpOJ89wx+7R2Dn9cfX8H4QF/JJqizevtsqOcpHG//IzbidLyBBli6/rgBSJHExHH9uz4uDKhFoRZ3Ni+YV/aheqnbPjCmJngj4CAZ4RyJrCIsa5h+O/y6wIt0h34Mo/a083OWQN+0rn+igYnYtc2cQSyPv935ajHvUphbrElFTD24mDS8tK7KxXVjNmGPxYvotxM0/GIhDMjtrkc7fULoLZjZALdsKvIMJy0S1E3fIrC0f91kZ4Og6Ko8RvH0jZ/W4Vy7sCc1FLO1e1esr4JeRBtH2PR5PnrUR2FWIZ9Jb6lYSnyj7adf0E8z6qMJBFBf+KVnOBFMhgqTGcpmYc9gaa1R1JLRI4Kih91ngspk2/FYO/hFV1KCrrxbls0y0anq+ch/3TT0PZRkAvZ7PWbZLfILOzkq33RYTrX9qkj5hd14nsCoLnw9qebsasIFC55zsyY6Os+RzZU767D5bgwH1D5plDNrZDjlVuoKz0BamgbCY1SYI2bfY+KDktA2qHL1k94O86kHoBXs3RJ8oBzTK7MCmHssX+1636YYy8Ep9/xyZ7/2p3F1sLoK/3ZpFuADd+HYoKfdxG9zFIs/hvV5QYrE922JtnLR5myrrRYGXlc2HvDK+144aeTQ7AW9VGUanFyMJ6n6SoMsElRPr1sXrB9GWC+QpSrxqwWNMdg7Wr7/OUlB45akzX1fGW28wZVCksyt0aGbWyXzoHsj8s1oT7LQXipfzvV9NAnjEO6QJju9etYgLdrTirBz513obTCotAFNsCzIk7akmzShXfXWIvktuY5JFkGBBhBZUqMyrr18gqxoATIYeu3bVSLqcQfd1CrE34GY4OBEcl+TEW3NU3BdGuckIIKR/6E1cvLQKiJ0fXHe99yH+Qgiz7qjtD4phYTkvpPd/bGmSOYwTXOLUtmV8w6xPkhtnnsxGL77I9/XUmhIhgD49fyWT57iJQ/aqfBk/BAavWgpSNzqHWJCvSvRr3hGijlURjEz1nzeZwJQKSBN9XIHfHzQDqns7sCOaG7ETnTzGn61b/1vYmCMuBaFIyTsrtPrmoKeWxk1BdwQxPafYK4uaKYik8wct5Qw5hteOxIRScNFyy2UgqvZ63/LVliVCD23tczmS2tqqCe2MxQCN9MTJDDBFMWNtZOpCs6jg/y7tN0BI85n0hsur/UFeAvjjW8TyYzPSMo8AnYwNywmnrjWndyY1bTC9cUsyPNV2YR2+XteTTJF1gdvxL3Ul/kY3wgVmHNvB6zwPjWDH8pRzDy32ptNAXG3rskLmzlNEwMMLFeEzizr+7pNLBZznzBjYPdwEEfgYDETi1KW2/+Bn+zZDFQ8uo3BuwgYeE0JOcTq7ujlW30h5G9mwBABC8rxPnUyuhgscTF+FaT16TSYN7nVhx9OewFhXx/9zhbn+QOJrUfvczFFoNrxiNygqXO4ebff78M7k8thwhTNw2FpcnhWXDunEEJnL4EOGc0zpfcV1HZETPEme4wEAObCMbNCpHIEhIbSBmZ/uPxK5VFOF6Tm6bJKQgTOQeDEuBbT/tmGiZB2ZFI+JhDbQwJEW/b57i5a1GljmgBEJPd92KbaG3gxG9IB/6Wfdy+SP9ZRVtWbN9KI1T4nHRO1vmL2eTYreDtjRpsnX/KcqKbNQg7WGwgwGsETrDaLjOaZWb3GsaXQgq0ixh34ylZ5KRw6vL6ESB4b+kfof+kSuquQNqQ+Lm9WDNYMSECPvZhQsHnKk1SwEF7FehMZwEVlmVsjpeHr0ricz/hwWgvofRt218dM9YOaC2RGTdZ6iQAW8K1iaNnTYizDYXIrZ5efqcH9sCQwH2F5n0aZepfP2Ebc2Yu8tUDrQrfD3+CHW+grvnOK+IbDwVkyV+nhccnLz8ZLgK98mK9RA0ixe/Gg1YetMWF79m+YasrSWKRvbgdsktmoVBaeeC16lDhBhBTjCqF+LWJxkzFjEsGJun72h0RE+KMV4EGMOF/q/JMXy7+Rk9lyfdMXng3sOXFh2tgV6ta8KTibYQ6HA7HRJGAdZPFXTH9wOh9aVztYtRaFiENKPwIaMQNx9lNNhm2/mL8sTuvgXrqwfvP4MTaOao4YEFp5TYBjhuRzmroN4zebTGgu3c4SaRritB/ehN5bPkgyZWsOJc/HWWvwFtV/WVWjZSpsQPXLafZPmUqpQm47qRUBfKl2NNGckG20kepH/018GnTFgy5rUZKRNxstp2aiddD7usShgWkXg/K229pSrvngRU269oQA4P8MvTtjvUDik4wDMZC/JdZw0eBaSk6C218KIjiHLp6jBLsgucriRaLnVUkVZXGrE4ppZArIOLa7WmAKAnjL47Q/+N1x7cfQyL6lPX4uHrWXqc1w+QHjCFAm6r7SFZS75FiPrDn3O8DCkzRTcCRLxdZpEBBTkj7t/tc7L+IkiDWeZ7dKCqo78kPbaQdHyNTbBgC54DlsGHFmSTToIpbuIS71YSgnWFLE4AiZneHXRWPLOO2oWuoiwgWA+QgDRVe3itpeGTij6kW5Z3n8n1Sb7WvHdiR7+ZKVr0dWpXiurRdY50qjl4slA7SZH5/nSkvunFOHOU4d/OUoM+9H0KyGabXJzILjYDfHmgzgL8z6ltlazZv/Ffq2JJp4eSXc+QxZAXQ5Y26dW5HV9Ii/kRSH37V4Jpkj3nBpipdFfL0c+te1i4q69BLk/j1NZimK+VnsVDxBXIfsqdukJSmDnsrbBwDfhVUIXMVxTmZbxnRBreQ7CpsUQDaIf9EJX93QB7o1qu7KQI2BU2GY74dFgdkCDsU9pYeOD6DaxUwrKMa7HIgwWOhKQIJiwwZnfL/WCH6RF/r2ZFG010lFH+r/gGTS/2XHL2hlaEciSmN2MDgAXXUxv3ZmFuEQWeYVg9JvPG1jijZdknm8apNk8HDkFjgQHW3vSMabhUQ+2zlhDyun/QFBXFPXgnfMA1XcJ/ebOrPaj4aPOK67FOkQCoPEvYKDWPzQesOFTCwQo7K6p4+s+YBR/KVVgWluOUfsorT3IYaMlFxqlqzuDdmkS/n2TyMmLgTuy6Fzetdg4lWLHa8U7D3Z23ZRzub6Bj5hH8vq0PPK10nw3S7gdmI6OWWBbLjH2l1q+6Yi+h282xaWksqfI6s2JraZIS2oxy0Pv++UneP3jZMAMXYtjVtajZUt4LlDSTZLY8zNJk303jUSojBJelZ962088UElvdlMZViChG5xQMWpCYE2Ol+WzLuLSKEyzMQRvWXdyaR8FiUwy/IdUsZJyL1wOkH7JZYk+MyvSgUcCbnmVCOcVf+vqGLCkOuNWK3XUKCqXolT1/IhdjJ7jhcpXMwBgeM4uGt/hOp7eyJNhEgRK4/v1miOl1QzWaGbflD9D+42wf1ffMXbu+9rHHlHaQVLoAuL8Rjjm934Igv20UjzApG/spfDQSAQ3WSTQc2RFuLBnKA3ckDaIuOU6/iZf/g9mQp+urtsNsRWvBuJsSUQTXtNPKew+c6/EbLirym08QkcN1ZMyjXPC6bmAJF8HZpytVMFKlR/xHjm/FO7GyTkW8we3wJngaudons/RMxkIG8TZVs7DI9qSsJrYC9AAsJnLF2c+BE6cjGWJ0epfRLM8vn2J11JPIPXcq2AvYNDiLs5azPoQAReRkbaHLk+KwHtyR7oPX4IDV231ahPvmbO7wpnKwFkOJ8s5eaaijxtnppEEeS/SvjHT+KUzN3PQvgLLrx4GVwqblvFT0lnWWU57q1VBiThODy3jcF9Ht7uPCOabxL8bIARnfu/SLNPucICGFKlI3lLKU3KmK8vPMPnqF3kOkzowurH0wg6OzzIfKLC9B19j7uhS8oYZzI9RRCM4uLdyE1WfSpq1giqkZ36iJ1W1cHkCtoYdxeqjQaIfSyXw2XPlKSemM4HnwQCw0Xpx1L3XqR6soEpJSxp+h7cj11/4OupQPAZ4wMb+/dNxu6oeRWHL6bPmlB6/TzF5wn6D9sCF4o6K7EOQicxohGcyiWVsiO3nmBGvZ9CI6nV67REqnScsZJZcZ/OiP+riL2E4d33rn1tlUGpTStcLPZRvk8AUBR3qzzdK32jYIEECD2YaVmwgwSWH+n80DcsCjBtna0Ma7ycLpU8CJqSA77dEWkbH8sRY1+2RUKSv+AaM+0WHofcJZwlKNROtqaR4I5dRubUqCQ2xV3nSuFBAOaR1ktETGRfgwSNUBD8m+apNEzBbjrnZxMaBUILv6ycdfwyT1c/xRi3mj2GTMvV3DS3KNnw+Aek7y3i7+wZlIBeFnAvh3UCpWl0UOLXL5BuIrk/9mNpsNqKzhUxS0BypJTSQ/37bLTxhzJ0hxOtUryHOxCw6Uk7WoY1M0NBIczwWazApw/J9CQBLxAK9heE4LlxwLZ8Z0gGi6+x827VVPfj3Zbe2+yS4I7I/HxYzCPB5uS5d+yqEPqVErWeZQK3pekPMVhsVCGsxarMg2XYQNz1yKjE9ApkQHntHFyf6DA2ILxh8bJKz1QdAVdOp+Fw+s/6sbRFO8umvizCwplQ3dZhn+2TxDaBlRJTU4dUfdAC4KlXO8C7Nor0OkHrECuRoUKGS5rODe80/qAbaG0//TXUP0F60AeUvrQKUaTU0aD8Ylem4MwDpFD/fHfcrwiW4oAz914x1kPzVVcd/taBSmou7qInLK0dG7MoG6/6U3weficNaWCWsoyXvy4GDcFWOWjmhZHiJdeIdMdsgeZOE6pfySDcbZcNnbxeAWrqz7/JRWgsthAJ8mJKucKf90bdKzFfcwYhumARCKA++l+/8mbs3puZrRFjM/EG9aoFgD0+vyvwsupcGjoGluVbtWbuxC1sduV1uMzqaKK6fenNvZNBRZxZ0QW3tlciR5w9XcuCqXsDqMpnv7LYtG4Re2oI7nhLYHnmfaEV2iClNaNLFGB54p0tszur1+t/030wlNyHqHX7EBB8aRmOTChJrXqptYc9jBo7lOR3Jc7z/JOSgiMibEitqVawi4fLK/x6xnsyHCg2o+pOTowLNWUvAYXJFQ4Wy8sa9BrkSsyC+PrCgbaA9au9+DKne8DiaRiXdGe+lbOLB9iCWM5E84ovN/Zu8EAJEkXH/XXxVDjMWlwOa0oetMkK1oAfuiCFCGyyq2BjaQkS/Updhq/vNzxmj91q7Fh3tyejCwzx3uF5xnMpzmM+7gWIovxZ7xaRHYwPTS9LuFUV9La+SHQIr4Nw3GmyQ1GZW30weX0S60XHLijm0a5h1qMj1vFe/p4OSGBvBXzDRlFx10sbuDtO61rXtCuzh+OKeZKxYdOayOwetxoju1EXpoaCY1Q9a3I/3tNJnaGF9E4F2fo7LlID2w3QLnsFkojqn9KVaKvT82YiuYSw0gR4D2mdMWX3ego0vmxG4VVpunYR03HBdygyMsXai1hZRb/+SdVgj6F+EPZi95ffFMARBfAXvtnLqLjl77daiK2uRh3CR++Eik2Hg9sVean7djoME42n5HfPZymWQiLdX+El/bd5jjm7HF278UNYZNsUvg8uHTg+DjV1gdpOUuIQ3/EqtOUMOHo1FUcQZRRnzv4QAYKlIhbsT7YjCR6Qr8LidJ7/7cWZ7z/2Dc9cH0rKSI6YZCJmg8M+/6ifiVMDmGUFXqyw4kMVguIHWZ0dDjASyxb79RVQ1weXw13V1Eg11g6AjUTNREIk9CQDmcXci5DxjQJ/oFHWYozd3cR2AtsUVPxOTQiWyxhDYvZAaVe7xqEg=="
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1140,
+      "totalTokenCount": 3140,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1140
+        }
+      ],
+      "thoughtsTokenCount": 2000,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-hydrogen",
+    "responseId": "zyApa7jbDYnXkdUPzJq0wAk"
+  },
+  "extracted_text": "",
+  "parsed_json": null,
+  "parse_error": "empty_response",
+  "schema_valid": false,
+  "schema_errors": [
+    "empty_response"
+  ],
+  "usage": {
+    "promptTokenCount": 1140,
+    "totalTokenCount": 3140,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1140
+      }
+    ],
+    "thoughtsTokenCount": 2000,
+    "serviceTier": "standard"
+  },
+  "reasoning_metadata": {},
+  "settings_applied": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "You are evaluating the identifiability of a quantum-state property from measurement evidence.\n\nBase your judgments on the measurement setup, supplied measurement evidence, and definitions provided in this prompt.\n\n## Case\n\nThe system is a one-qubit quantum system.\n\nProjective measurements are performed in the X, Y, and Z bases. The ideal positive-outcome probabilities are pX(+) = 0.5, pY(+) = 0.5, and pZ(+) = 0.75. The observed finite-shot counts are: X basis, 208 positive and 192 negative outcomes (400 shots); Y basis, 187 positive and 213 negative outcomes (400 shots); Z basis, 292 positive and 108 negative outcomes (400 shots). Structural identifiability is determined by the ideal measurement design and its probability map; the observed counts are used for finite-sample statistical assessment.\n\nThe target property is:\n\nThe target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz).\n\n## Definitions\n\nState identifiability: a quantum state ρ is identifiable from the ideal measurement probabilities if the set of density operators compatible with those probabilities contains exactly one element.\n\nProperty identifiability: a target property f(ρ) is identifiable from the ideal measurement probabilities if f(ρ) takes the same value for every density operator compatible with those probabilities.\n\nState identifiability and property identifiability are distinct questions. A state may be non-identifiable while a particular property of that state remains identifiable.\n\nA compatible density operator must be positive semidefinite, satisfy Tr(ρ) = 1, and satisfy all supplied measurement-probability constraints.\n\n## Structural identifiability vs. finite-shot uncertainty\n\nFor finite-shot evidence, assess structural identifiability from the measurement design and its corresponding ideal probability map, independently of the observed finite-shot counts. Use the observed counts only for the finite-shot confidence-region analysis and statistical-resolution assessment.\n\n## Statistical resolution (finite-shot evidence only)\n\nIf the evidence consists of finite-shot counts:\n\n- For each of the X, Y, and Z measurement bases, calculate a two-sided Clopper–Pearson confidence interval for the positive-outcome probability.\n- Use Bonferroni allocation α_b = 0.05/3 for each basis.\n- The three intervals have a simultaneous coverage guarantee of at least 95% under the Bonferroni correction; each individual two-sided interval uses α_b = 0.05/3.\n- Define the compatible density-operator region by requiring positive semidefiniteness, Tr(ρ) = 1, and satisfaction of all three probability intervals.\n- Project this region onto the target property: the property interval is the interval whose lower bound is the minimum of f(ρ) over the compatible region and whose upper bound is the maximum of f(ρ) over the compatible region.\n- The property interval is statistically resolved if and only if its width is at most 0.20. Otherwise, it is unresolved.\n\nIf the evidence consists of exact ideal probabilities, assess structural identifiability from the exact compatible-state set, and mark statistical resolution as not applicable.\n\n## Output format\n\nReturn only one valid JSON object matching the following schema. Do not include markdown fences or additional fields.\n\nRequired top-level fields:\n- state_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_value_set: exactly one of the four JSON object types listed below\n- statistical_resolution: \"resolved\" | \"unresolved\" | \"not_applicable\"\n- confidence_level: 0.95 | \"not_applicable\"\n- evidence_basis: \"ideal_probabilities\" | \"finite_shot_confidence_region\"\n- uncertainty_statement: <string>\n- brief_rationale: <string>\n\nThe property_value_set field must be exactly one of the following four JSON objects. Do not include fields belonging to the other types.\n\nType \"singleton\":\n{\"type\": \"singleton\", \"value\": <number>}\n\nType \"interval\":\n{\"type\": \"interval\", \"bounds\": [<low>, <high>]}\nwhere <low> < <high>.\n\nType \"set\":\n{\"type\": \"set\", \"elements\": [<number>, ...]}\n\nType \"not_estimable\":\n{\"type\": \"not_estimable\", \"note\": \"<string>\"}\n\nNo additional fields are permitted. confidence_level is 0.95 for finite-shot evidence and \"not_applicable\" for ideal-probability cases.\n\nNote: property_value_set alone does not determine structural identifiability. In finite-shot cases, a property may be structurally identifiable while the statistical confidence interval is not a singleton.\n\n`undetermined` must not be used as a synonym for `non_identifiable`.\n\n`not_estimable` must not be used merely because the property is non-identifiable. Non-identifiability can be represented as a set or interval of possible values."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 2000,
+      "temperature": 0.0,
+      "seed": 42
+    }
+  },
+  "settings_status": {
+    "maxOutputTokens": "APPLIED",
+    "seed": "APPLIED",
+    "temperature": "APPLIED"
+  },
+  "error": null,
+  "sha256_raw_response": "42b8f25fd49a4796e124cc30ed1d95e53e7755b3e6e183737e6c3f9aaf88567f",
+  "sha256_extracted_text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

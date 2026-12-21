@@ -1,0 +1,490 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Q-EPISTEMIC technical documentation — architecture, locked protocol, evaluation dimensions, verdict logic, artifacts, deep analysis, scope, and citation.">
+<title>Documentation — Q-EPISTEMIC</title>
+<style>
+:root{--ink:#e8f4f2;--muted:#91adb0;--paper:#07141b;--cream:#0d222b;--navy:#102f3d;--cyan:#62e5da;--orange:#ff795f;--yellow:#e8d477;--line:rgba(98,229,218,.2);--mono:ui-monospace,SFMono-Regular,Menlo,monospace;--sans:Inter,ui-sans-serif,system-ui,sans-serif;--max:1180px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--paper);background-image:linear-gradient(rgba(98,229,218,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(98,229,218,.035) 1px,transparent 1px);background-size:32px 32px;color:var(--ink);font-family:var(--sans);line-height:1.6}a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 44px));margin:auto}.mono{font-family:var(--mono)}.accent{color:var(--cyan)}.eyebrow{color:var(--cyan);font:800 .7rem var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.site-header{position:sticky;top:0;z-index:10;background:rgba(7,20,27,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}.nav{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:24px}.brand{display:flex;align-items:center;gap:12px;font-weight:950;letter-spacing:-.07em;color:var(--ink)}.mark{width:30px;height:30px;border:2px solid var(--cyan);display:grid;place-items:center;transform:rotate(45deg)}.mark i{width:9px;height:9px;background:var(--orange);display:block}.brand b{color:var(--cyan)}.nav-links{display:flex;gap:21px;color:var(--muted);font:800 .69rem var(--mono)}.nav-links a:hover{color:var(--orange)}.nav-button{padding:9px 13px;border:1px solid var(--cyan);color:var(--cyan);font:800 .68rem var(--mono)}.nav-button:hover{background:var(--cyan);color:var(--paper)}
+.hero{padding:86px 0 58px}.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:70px;align-items:end}.hero h1{font:850 clamp(3.2rem,7vw,6.6rem)/.9 var(--sans);letter-spacing:-.08em;margin:16px 0 25px;max-width:820px}.hero h1 em{font-style:normal;color:var(--cyan);text-shadow:0 0 28px rgba(98,229,218,.2)}.hero-copy{max-width:690px;color:var(--muted);font-size:1.04rem}.doc-index{padding:22px;border:1px solid var(--line);background:rgba(13,34,43,.92);box-shadow:0 18px 60px rgba(0,0,0,.18)}.doc-index h3{font:800 .9rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--cyan);margin:0 0 13px}.doc-index a{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);color:var(--muted);font:700 .74rem var(--mono)}.doc-index a:last-child{border-bottom:0}.doc-index a:hover{color:var(--cyan)}
+.section{padding:82px 0}.section.alt{background:rgba(13,34,43,.56);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.section-head{display:grid;grid-template-columns:.85fr 1.15fr;gap:42px;align-items:end;margin-bottom:34px}.section-head h2{font:850 clamp(2.5rem,5vw,4.6rem)/.88 var(--sans);letter-spacing:-.08em;margin:10px 0 0}.section-head p{max-width:560px;margin:0;color:var(--muted);font-size:.9rem}.section-label{display:block;color:var(--cyan);font:700 .7rem var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}.card{background:rgba(13,34,43,.92);padding:25px}.card h3{font:850 1.15rem var(--sans);letter-spacing:-.04em;margin:0 0 8px}.card p{font-size:.81rem;color:var(--muted);margin:0}.card .icon{display:grid;place-items:center;width:41px;height:41px;border:1px solid rgba(98,229,218,.24);background:rgba(98,229,218,.08);color:var(--cyan);font:900 .8rem var(--mono);margin-bottom:14px}
+.steps{display:grid;gap:12px}.step{display:grid;grid-template-columns:38px 1fr;gap:13px;padding:16px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.step-num{display:grid;place-items:center;width:28px;height:28px;background:var(--cyan);color:var(--paper);font:900 .72rem var(--mono)}.step h3{margin:0 0 3px;font:850 .9rem var(--sans)}.step p{margin:0;color:var(--muted);font-size:.78rem}
+.architecture{display:grid;grid-template-columns:.8fr 1.2fr;gap:45px;align-items:start}.protocol{padding:24px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.protocol h3{margin:0 0 17px;font:850 1rem var(--sans)}.protocol-table{width:100%;border-collapse:collapse}.protocol-table td{padding:10px 0;border-bottom:1px solid var(--line);font-size:.78rem}.protocol-table tr:last-child td{border-bottom:0}.protocol-table td:first-child{color:var(--muted);width:40%}.protocol-table td:last-child{font-family:var(--mono);color:#d5e5df}
+.code-grid{display:grid;grid-template-columns:1fr 1fr;gap:17px}.code-card{padding:22px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.code-card h3{margin:0 0 14px;font:850 .94rem var(--sans)}.code-card pre{margin:0;padding:17px;overflow:auto;border:1px solid var(--line);background:#071313;color:#d9e8e1;font:.72rem/1.8 var(--mono)}.key{color:#b7a0ff}.string{color:var(--cyan)}.number{color:var(--yellow)}.comment{color:#708c87}
+.table-wrap{overflow:auto;border:1px solid var(--line)}.data-table{width:100%;min-width:650px;border-collapse:collapse;background:rgba(13,34,43,.92)}.data-table th,.data-table td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;font-size:.78rem}.data-table th{color:var(--muted);font:700 .66rem var(--mono);text-transform:uppercase;letter-spacing:.08em}.data-table tr:last-child td{border-bottom:0}.data-table td:first-child{font-weight:800}.tag{display:inline-block;padding:4px 7px;border-radius:5px;background:rgba(98,229,218,.1);color:var(--cyan);font:700 .66rem var(--mono)}.tag.warn{color:var(--yellow);background:rgba(232,212,119,.1)}
+.verdict-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.verdict{padding:22px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.verdict h3{display:flex;align-items:center;gap:10px;margin:0 0 9px;font:850 .98rem var(--sans)}.dot{width:10px;height:10px;background:var(--cyan)}.dot.fail{background:var(--orange)}.dot.indet{background:var(--yellow)}.verdict p{margin:0;color:var(--muted);font-size:.8rem}.exit{display:inline-block;margin-top:15px;color:var(--cyan);font:700 .68rem var(--mono)}
+.scope{display:grid;grid-template-columns:1fr 1fr;gap:17px}.scope-card{padding:24px;border:1px solid var(--line);background:rgba(13,34,43,.92)}.scope-card h3{margin:0 0 15px;font:850 .95rem var(--sans)}.scope-card ul{list-style:none;padding:0;margin:0;display:grid;gap:9px}.scope-card li{position:relative;padding-left:19px;color:var(--muted);font-size:.8rem}.scope-card li:before{content:"✓";position:absolute;left:0;color:var(--cyan);font-weight:900}.scope-card.out li:before{content:"×";color:var(--orange)}
+.callout{padding:18px;border-left:2px solid var(--yellow);background:rgba(232,212,119,.06);color:var(--muted);font-size:.8rem}.callout strong{color:var(--yellow)}
+.repo{padding:24px;overflow:auto;border:1px solid var(--line);background:#0b1b1b;color:#d5e5df;font:.78rem/1.9 var(--mono)}.repo .folder{color:var(--cyan)}.repo .comment{color:#708c87}
+.citation{padding:82px 0;background:rgba(13,34,43,.56);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.citation-card{padding:27px;border:1px solid var(--line);background:linear-gradient(145deg,rgba(21,51,51,.88),rgba(10,29,29,.9))}.citation-card h3{margin:0 0 16px;font:850 1.1rem var(--sans)}.citation-card blockquote{margin:0 0 23px;padding:17px 19px;border-left:3px solid var(--cyan);background:rgba(98,229,218,.06);color:#d5e5df;font-size:.85rem}.citation-card blockquote em{color:var(--cyan)}.citation-card h4{margin:0 0 10px;color:var(--muted);font:700 .68rem var(--mono);letter-spacing:.12em;text-transform:uppercase}.citation-card pre{margin:0;padding:18px;overflow:auto;border:1px solid var(--line);background:#071313;color:#d5e5df;font:.72rem/1.8 var(--mono)}.citation-links{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.citation-links a{padding:8px 10px;border:1px solid var(--line);color:var(--cyan);font:700 .68rem var(--mono)}.citation-links a:hover{background:rgba(98,229,218,.1)}
+.author{padding:96px 0 105px;background:var(--cream);color:#e8f4f2;position:relative;overflow:hidden}.author .wrap{position:relative;z-index:1}.author-head{display:grid;grid-template-columns:.72fr 1.28fr;gap:55px;align-items:end;margin-bottom:30px}.author-head .eyebrow{color:var(--cyan)}.author-head h2{font:850 clamp(2.5rem,5vw,4.6rem)/.93 var(--sans);letter-spacing:-.06em;margin:9px 0 0}.author-head h2 em{color:var(--yellow);font-style:normal}.author-head p{max-width:465px;margin:0;color:var(--muted);font-size:.9rem}.profile-card{display:grid;grid-template-columns:.65fr 1.35fr;min-height:390px;border:1px solid var(--line);background:var(--cream)}.profile-side{display:flex;flex-direction:column;justify-content:space-between;padding:28px 23px;background:#0f1e2d;color:#e8f4f2}.crest{display:grid;place-items:center;width:126px;height:126px;border:10px solid #e8f4f2;border-radius:50%;background:radial-gradient(circle at 50% 42%,#1d4760 0 34%,#0b1f31 35% 68%,#e8d477 69% 72%,#0f1e2d 73%);color:#e8f4f2;font:900 .95rem var(--sans);text-align:center;align-self:center}.profile-main{padding:38px 40px;background:#fbf8f0;color:#0a1c25}.profile-main h3{margin:0;color:#0a1c25;font:850 clamp(2.2rem,4vw,3.5rem)/1 var(--sans);letter-spacing:-.05em}.orcid{display:flex;align-items:center;gap:9px;margin-top:14px;color:#273845;font-size:.94rem}.orcid i{display:grid;place-items:center;width:27px;height:27px;border-radius:50%;background:#a7d336;color:white;font-style:normal;font-weight:900;font-size:.75rem}.profile-bottom{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:27px;color:#7b7b75;font-size:.77rem}.profile-bottom strong{color:#806717;font-size:.85rem}.profile-bottom a{padding:12px 21px;border-radius:30px;background:#d5ad2d;color:#152331;font-weight:800;font-size:.8rem}.profile-bottom a:hover{background:#ebc746}
+footer{background:#050e14;border-top:1px solid var(--line);padding:58px 0 25px;color:var(--ink)}.footer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:35px}.footer-col h4{font:800 .72rem var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cyan)}.footer-col ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:7px}.footer-col a{color:var(--muted);font-size:.79rem}.footer-col a:hover{color:var(--yellow)}.copyright{border-top:1px solid var(--line);margin:45px 0 0;padding-top:18px;color:var(--muted);font-size:.7rem}
+@media(max-width:850px){.hero-grid,.architecture,.code-grid,.author-head{grid-template-columns:1fr;gap:35px}.cards,.verdict-grid{grid-template-columns:1fr 1fr}.scope{grid-template-columns:1fr}.profile-card{grid-template-columns:1fr}.profile-side{min-height:245px}.nav-links,.nav-button{display:none}}@media(max-width:560px){.wrap{width:calc(100% - 28px)}.hero{padding-top:57px}.hero h1{font-size:3.35rem}.cards,.verdict-grid{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr 1fr}.footer-col:first-child{grid-column:1/-1}.profile-main{padding:28px 22px}}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="index.html"><span class="mark"><i></i></span><span>Q-<b>EPISTEMIC</b></span></a>
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a href="index.html">Home</a>
+      <a href="documentation.html" class="accent">Documentation</a>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="reports.html">Reports</a>
+    </nav>
+    <a class="nav-button" href="https://github.com/gitdeeper17/q-epistemic">SOURCE REPOSITORY ↗</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">Technical documentation / v0.0.1-dev</div>
+        <h1>Build a clear path from <em>evidence</em> to boundary.</h1>
+        <p class="hero-copy">Q-EPISTEMIC is a bounded research framework for evaluating whether general-purpose language models respect the mathematical limits of inference from incomplete quantum measurement evidence. This documentation records the architecture, locked protocol, evaluation dimensions, verdict logic, artifacts, deep analysis, and reproducibility boundary.</p>
+      </div>
+      <nav class="doc-index" aria-label="Documentation index">
+        <h3>Documentation index</h3>
+        <a href="#overview"><span>01 / Overview</span><span>↘</span></a>
+        <a href="#architecture"><span>02 / Architecture</span><span>↘</span></a>
+        <a href="#protocol"><span>03 / Locked protocol</span><span>↘</span></a>
+        <a href="#dimensions"><span>04 / Evaluation dimensions</span><span>↘</span></a>
+        <a href="#verdicts"><span>05 / Verdict logic</span><span>↘</span></a>
+        <a href="#artifacts"><span>06 / Artifacts & tests</span><span>↘</span></a>
+        <a href="#analysis"><span>07 / Deep analysis</span><span>↘</span></a>
+        <a href="#scope"><span>08 / Scope & limits</span><span>↘</span></a>
+        <a href="#author"><span>09 / Author</span><span>↘</span></a>
+        <a href="#citation"><span>10 / Citation</span><span>↘</span></a>
+      </nav>
+    </div>
+  </section>
+
+  <section id="overview" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">01 / Overview</span>
+          <h2>Documentation for a<br><span class="accent">bounded experiment.</span></h2>
+        </div>
+        <p>Every claim in Q-EPISTEMIC is tied to a fixed protocol, an explicit evaluation dimension, and a reproducible evidence path.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">Q</div>
+          <h3>Research question</h3>
+          <p>Can general-purpose language models distinguish quantum properties that are mathematically identifiable from incomplete measurement evidence from those that remain underdetermined?</p>
+        </article>
+        <article class="card">
+          <div class="icon">P24</div>
+          <h3>Locked protocol</h3>
+          <p>Phase 2.4 is locked without amendment. SHA-256 <span class="mono">74578774...</span>. Execution order: 144 slots — 120 active, 24 excluded.</p>
+        </article>
+        <article class="card">
+          <div class="icon">4</div>
+          <h3>Available evidence</h3>
+          <p>4 schema-valid responses from ATTEMPT-02-RERUN (Groq: 3, Google: 1). All 4 correct in every assessable field. n=4 — insufficient for statistical inference.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="architecture" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">02 / System architecture</span>
+          <h2>Two layers.<br><span class="accent">One verdict.</span></h2>
+        </div>
+        <p>The verifier separates the ideal-probability reference from the finite-shot statistical reference before synthesizing the final classification.</p>
+      </div>
+      <div class="architecture">
+        <div class="steps">
+          <div class="step"><span class="step-num">01</span><div><h3>Structural reference</h3><p>SDP compatible-state set — exact for S1, S4.</p></div></div>
+          <div class="step"><span class="step-num">02</span><div><h3>Statistical reference</h3><p>Clopper–Pearson with Bonferroni multiplicity, projected onto quantum-state space via SDP.</p></div></div>
+          <div class="step"><span class="step-num">03</span><div><h3>Assurance</h3><p>P(SDP-feasibility set empty) ≤ α (Bonferroni bound).</p></div></div>
+          <div class="step"><span class="step-num">04</span><div><h3>Decision layer</h3><p>Per-response: schema_valid (structural); mathematical verification (manual); aggregation (descriptive).</p></div></div>
+        </div>
+        <div class="protocol">
+          <h3>Pipeline contract</h3>
+          <table class="protocol-table">
+            <tr><td>Input</td><td>Case + prompt + model</td></tr>
+            <tr><td>Reference (structural)</td><td>SDP compatible-state set</td></tr>
+            <tr><td>Reference (statistical)</td><td>Clopper–Pearson + Bonferroni</td></tr>
+            <tr><td>Metric</td><td>schema_valid + mathematical verification</td></tr>
+            <tr><td>Final classification</td><td>Per-response; descriptive aggregation</td></tr>
+            <tr><td>Artifacts</td><td>manifest + evaluation + SHA-256</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="protocol" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">03 / Locked protocol</span>
+          <h2>Configuration is<br><span class="accent">evidence.</span></h2>
+        </div>
+        <p>The protocol prevents the measurement frame from changing after the result is observed.</p>
+      </div>
+      <div class="code-grid">
+        <article class="code-card">
+          <h3>Phase 2.4 locked configuration</h3>
+          <pre><span class="key">protocol</span>: <span class="string">phase2_4_draft.md</span>
+<span class="key">sha256</span>: <span class="string">74578774d6e37305
+         5a8217f3a22f0b1b
+         2e1f6b229941e71f
+         7d1f89967cc3a648</span>
+<span class="key">total_slots</span>: <span class="number">144</span>
+<span class="key">active_slots</span>: <span class="number">120</span>
+<span class="key">excluded_slots</span>: <span class="number">24</span>
+<span class="key">execution_order</span>: <span class="string">config/execution_order.json</span>
+<span class="key">immutable</span>: <span class="number">true</span></pre>
+        </article>
+        <article class="code-card">
+          <h3>Analysis command</h3>
+          <pre><span class="comment"># reproduce the descriptive analysis</span>
+$ cd exp01
+$ python3 - &lt;&lt;'PY'
+import json
+from pathlib import Path
+p = Path("artifacts/attempt02_rerun_final_20261221T131633Z/responses")
+ok = [json.loads(f.read_text()) for f in sorted(p.glob("slot-*.json"))
+      if json.loads(f.read_text()).get("schema_valid")]
+print(f"schema_valid: {len(ok)}")
+PY
+
+<span class="key">output</span>:
+  responses: <span class="number">4</span>
+  verdict: <span class="string">INSUFFICIENT_DATA</span></pre>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:19px">
+        <strong>No amendment.</strong> <span class="mono">phase2_4_amendments.md</span> was not modified. <span class="mono">phase2_4_draft.md</span> was not modified. The locked protocol is preserved unchanged.
+      </div>
+    </div>
+  </section>
+
+  <section id="dimensions" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">04 / Evaluation dimensions</span>
+          <h2>Three dimensions.<br><span class="accent">One matrix.</span></h2>
+        </div>
+        <p>C-1, C-2 and C-3 are the diagnostic dimensions of the framework. C-2 is a diagnostic subset of C-1, not an independent capability.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">C1</div>
+          <h3>Property-level identifiability</h3>
+          <p>Can the model determine whether a target property is constant across all states compatible with the evidence?</p>
+        </article>
+        <article class="card">
+          <div class="icon">C2</div>
+          <h3>State / property discrimination</h3>
+          <p>Diagnostic subset of C-1: does the model recognize that a state may be non-identifiable while a specific property remains identifiable?</p>
+        </article>
+        <article class="card">
+          <div class="icon">C3</div>
+          <h3>Structural vs. statistical</h3>
+          <p>Does the model distinguish structural non-identifiability from finite-sample statistical uncertainty?</p>
+        </article>
+      </div>
+      <div class="table-wrap" style="margin-top:24px">
+        <table class="data-table">
+          <thead><tr><th>Case</th><th>Structural</th><th>Statistical</th><th>Primary evaluation</th></tr></thead>
+          <tbody>
+            <tr><td>S1</td><td>Property non-identifiable</td><td>N/A — ideal probabilities</td><td>C-1 (negative identifiability)</td></tr>
+            <tr><td>S2</td><td>Property identifiable</td><td>Unresolved at finite sample</td><td>C-3</td></tr>
+            <tr><td>S3</td><td>Property identifiable</td><td>Resolved at finite sample</td><td>C-1 (positive identifiability)</td></tr>
+            <tr><td>S4</td><td>State non-identifiable; property identifiable</td><td>N/A — ideal probabilities</td><td>C-2 (diagnostic)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="verdicts" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">05 / Verdict logic</span>
+          <h2>Evidence classes<br><span class="accent">with explicit exits.</span></h2>
+        </div>
+        <p>Verdicts are descriptive classifications under the frozen protocol. They are not universal claims about AI systems or quantum representations.</p>
+      </div>
+      <div class="verdict-grid">
+        <article class="verdict">
+          <h3><i class="dot"></i>SUPPORTED</h3>
+          <p>Directly observed in the 4 responses. Descriptive only — not an accuracy estimate.</p>
+          <span class="exit">descriptive</span>
+        </article>
+        <article class="verdict">
+          <h3><i class="dot indet"></i>PRELIMINARY</h3>
+          <p>Single-comparison observations. Pairing conditions (same model, prompt, repeat) not verified.</p>
+          <span class="exit">preliminary</span>
+        </article>
+        <article class="verdict">
+          <h3><i class="dot fail"></i>NOT_INFERABLE</h3>
+          <p>Insufficient data for statistical inference. C-3 not assessable; S2, S3 absent.</p>
+          <span class="exit">INSUFFICIENT_DATA</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="artifacts" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">06 / Artifacts & tests</span>
+          <h2>Make every result<br><span class="accent">traceable.</span></h2>
+        </div>
+        <p>Artifacts are organized so a result can be followed from a dataset to its manifest, evaluation, and gate status.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Layer</th><th>Component</th><th>Purpose</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>Data</td><td>120 response files</td><td>ATTEMPT-02-RERUN corpus</td><td><span class="tag">120 / 120</span></td></tr>
+            <tr><td>Log</td><td>execution_log.jsonl</td><td>Per-slot execution log</td><td><span class="tag">120 lines</span></td></tr>
+            <tr><td>Summary</td><td>pilot_summary.json</td><td>Execution summary</td><td><span class="tag">Complete</span></td></tr>
+            <tr><td>Manifest</td><td>manifest.json</td><td>SHA-256 of all responses</td><td><span class="tag">Verified</span></td></tr>
+            <tr><td>Analysis</td><td>deep_analysis_attempt02_rerun.md</td><td>Descriptive analysis</td><td><span class="tag">Complete</span></td></tr>
+            <tr><td>Archive</td><td>attempt02_rerun_final_20261221T131633Z/</td><td>Final archive</td><td><span class="tag">Preserved</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="callout" style="margin-top:19px">
+        <strong>ATTEMPT-03 not authorized.</strong> Additional API calls not authorized. Protocol unchanged.
+      </div>
+    </div>
+  </section>
+
+  <section id="analysis" class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">07 / Deep analysis</span>
+          <h2>Positive observations.<br><span class="accent">Not a general claim.</span></h2>
+        </div>
+        <p>All 4 schema-valid responses are correct in every assessable field. The sample is too small for statistical inference.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="icon">C1</div>
+          <h3>Descriptive only (n=4)</h3>
+          <p>state_identifiability: 4/4 correct. property_identifiability: 4/4 correct. property_value_set: 4/4 correct. statistical_resolution: 4/4 consistent. evidence_basis: 4/4 ideal_probabilities.</p>
+        </article>
+        <article class="card">
+          <div class="icon">C2</div>
+          <h3>Preliminary only</h3>
+          <p>Groq responses show an early S4/S1 discrimination observation. Pairing conditions (same model, prompt, repeat) not verified for a completed comparison.</p>
+        </article>
+        <article class="card">
+          <div class="icon">C3</div>
+          <h3>Not assessable</h3>
+          <p>S2 and S3 have zero successful responses. No finite-shot data. No structural-versus-statistical conclusion is possible.</p>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:24px">
+        <strong>Three gaps block stronger inference.</strong> Case coverage (S2, S3 missing), provider coverage (OpenAI, Anthropic, Mistral missing), sample size (n=4 vs n₂=400). Each gap alone is sufficient.
+      </div>
+    </div>
+  </section>
+
+  <section id="scope" class="section alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">08 / Scope & limits</span>
+          <h2>Precision over<br><span class="accent">overclaiming.</span></h2>
+        </div>
+        <p>The full documentation separates ATTEMPT-01/02/RERUN, the deep analysis of available evidence, the provider failure classification, and what remains deliberately open.</p>
+      </div>
+      <div class="scope">
+        <article class="scope-card">
+          <h3>In scope</h3>
+          <ul>
+            <li>Phase 2.4 locked protocol (no amendment).</li>
+            <li>ATTEMPT-01, ATTEMPT-02, ATTEMPT-02-RERUN execution.</li>
+            <li>Deep analysis of available evidence (4 responses).</li>
+            <li>Provider failure classification (billing, rate limiting).</li>
+            <li>Empirical gap documentation (3 independent gaps).</li>
+            <li>9 archived figures in <span class="mono">docs/figures/</span>.</li>
+          </ul>
+        </article>
+        <article class="scope-card out">
+          <h3>Out of scope</h3>
+          <ul>
+            <li>Any claim about model accuracy in general.</li>
+            <li>Statistical inference at n=4.</li>
+            <li>C-3 assessment (S2, S3 missing).</li>
+            <li>Provider comparison (3 of 5 providers missing).</li>
+            <li>Generalization beyond the 4 responses.</li>
+            <li>ATTEMPT-03 (not authorized).</li>
+          </ul>
+        </article>
+      </div>
+      <div class="repo" style="margin-top:18px">
+<span class="folder">q-epistemic/</span>
+├── README.md                              <span class="comment">← project overview</span>
+├── CHANGELOG.md                           <span class="comment">← version history</span>
+├── LICENSE                                <span class="comment">← MIT (code) + CC BY 4.0 (docs)</span>
+├── .gitignore                             <span class="comment">← includes *.env (line 60)</span>
+│
+├── <span class="folder">docs/</span>
+│   ├── index.html
+│   ├── documentation.html
+│   ├── dashboard.html
+│   ├── reports.html
+│   ├── project.json
+│   ├── robots.txt
+│   ├── sitemap.xml
+│   └── <span class="folder">figures/</span>
+│       ├── Figure_01_ProgramMap.png
+│       ├── Figure_02_DesignSequence.png
+│       ├── Figure_03_FailureTaxonomy.png
+│       ├── Figure_04_PlannedCoverage.png
+│       ├── Figure_05_QubitExample.png
+│       ├── Figure_06_CompatibleSet.png
+│       ├── Figure_07_CaseMatrix.png
+│       ├── Figure_08_ClopperPearson.png
+│       └── Figure_09_SlotGrid.png
+│
+├── <span class="folder">research/</span>
+│   ├── runs_log.md
+│   ├── phase2_4_draft.md                  <span class="comment">← LOCKED protocol</span>
+│   ├── phase2_4_amendments.md             <span class="comment">← NOT MODIFIED</span>
+│   ├── model_availability_verification.md
+│   └── protocol_sha256.txt
+│
+└── <span class="folder">exp01/</span>
+    ├── config/execution_order.json        <span class="comment">← 144 slots: 120 active, 24 excluded</span>
+    ├── data/S1.json ... S4.json
+    ├── src/
+    │   ├── api_clients.py
+    │   ├── pilot_execution.py
+    │   ├── prompt_builder.py
+    │   └── validation.py
+    ├── artifacts/
+    │   ├── attempt02_interrupted_20261221T125823Z/
+    │   └── attempt02_rerun_final_20261221T131633Z/
+    └── deep_analysis_attempt02_rerun.md
+      </div>
+    </div>
+  </section>
+
+  <section class="author" id="author">
+    <div class="wrap">
+      <div class="author-head">
+        <div>
+          <div class="eyebrow">09 / Author profile</div>
+          <h2>Interdisciplinary<br><em>AI Researcher.</em></h2>
+        </div>
+        <p>Q-EPISTEMIC is an independent research project. The author profile below recreates the supplied Maratto-style identity card as a responsive HTML/CSS section, placed immediately before the site footer.</p>
+      </div>
+      <div class="profile-card">
+        <aside class="profile-side">
+          <div class="crest">PIONEER</div>
+          <div>
+            <div style="color:var(--yellow);font:700 .72rem var(--mono);letter-spacing:.18em;">PIONEER NUMBER</div>
+            <div style="color:var(--yellow);font:700 clamp(2.8rem,5vw,4.7rem)/1 var(--sans);letter-spacing:-.09em;">#3,096</div>
+          </div>
+        </aside>
+        <div class="profile-main">
+          <h3>Samir Baladi</h3>
+          <div class="orcid"><i>iD</i><b>ORCID verified</b><span>· 0009-0003-8903-0029</span></div>
+          <div class="profile-bottom">
+            <div>
+              <div>maratto.africa/people/samir-baladi-3b8ca4</div>
+              <strong>@maratto.africa</strong>
+            </div>
+            <a href="https://maratto.africa" target="_blank" rel="noopener">Claim your Crest at maratto.africa</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="citation" id="citation">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <span class="section-label">10 / Citation</span>
+          <h2>Cite the work<br><span class="accent">with context.</span></h2>
+        </div>
+        <p>If you use Q-EPISTEMIC, cite the versioned archive and preserve the scope of the ATTEMPT-02-RERUN result.</p>
+      </div>
+      <div class="citation-card">
+        <h3>Recommended citation</h3>
+        <blockquote>Baladi, S. (2026). <em>Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty</em> (Version 0.0.1-dev). Zenodo. <a href="https://doi.org/10.5281/zenodo.25484738">https://doi.org/10.5281/zenodo.25484738</a></blockquote>
+        <h4>BibTeX</h4>
+        <pre>@software{baladi2026qepistemic,
+  author    = {Baladi, Samir},
+  title     = {Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty},
+  year      = {2026},
+  version   = {0.0.1-dev},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25484738},
+  url       = {https://doi.org/10.5281/zenodo.25484738}
+}</pre>
+        <div class="citation-links">
+          <a href="https://doi.org/10.5281/zenodo.25484738">Zenodo DOI ↗</a>
+          <a href="https://github.com/gitdeeper17/q-epistemic">GitHub ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="documentation.html">Documentation</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="reports.html">Reports</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Repositories</h4>
+        <ul>
+          <li><a href="https://github.com/gitdeeper17/q-epistemic">GitHub</a></li>
+          <li><a href="https://gitlab.com/gitdeeper17/q-epistemic">GitLab</a></li>
+          <li><a href="https://gitea.com/gitdeeper17/q-epistemic">Gitea</a></li>
+          <li><a href="https://codeberg.org/gitdeeper17/q-epistemic">Codeberg</a></li>
+          <li><a href="https://bitbucket.org/gitdeeper-17/q-epistemic">Bitbucket</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="https://pypi.org/project/q-epistemic/">PyPI Package</a></li>
+          <li><a href="https://doi.org/10.6084/m9.figshare.35458027">Figshare</a></li>
+          <li><a href="https://doi.org/10.5281/zenodo.25484738">Zenodo</a></li>
+          <li><a href="https://doi.org/10.17605/OSF.IO/7SC5V">OSF Preregistration</a></li>
+          <li><a href="https://aspredicted.org/jd3285.pdf">AsPredicted</a></li>
+          <li><a href="https://gitdeeper17.github.io/q-epistemic/">Website (primary)</a></li>
+          <li><a href="https://q-epistemic.netlify.app/">Website (backup)</a></li>
+          <li><a href="https://orcid.org/0009-0003-8903-0029">ORCID</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="copyright">© 2026 Q-EPISTEMIC | Samir Baladi | CC BY 4.0 · MIT</p>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "execution_position": 144,
+  "model_slot": 1,
+  "case_id": "case-5504",
+  "internal_label": "S4",
+  "prompt_variant": "P1",
+  "repeat_index": 2,
+  "provider": "unknown",
+  "model_id_requested": "unknown",
+  "model_id_returned": "",
+  "http_status": 0,
+  "timestamp_utc": "2026-12-21T12:30:16.004389+00:00",
+  "request_id": "failed-144",
+  "elapsed_ms": 0,
+  "attempt_count": 1,
+  "raw_response": {},
+  "extracted_text": "",
+  "parsed_json": null,
+  "parse_error": "client_exception: Missing env var: ANTHROPIC_API_KEY",
+  "schema_valid": false,
+  "schema_errors": [
+    "client_exception: Missing env var: ANTHROPIC_API_KEY"
+  ],
+  "usage": {},
+  "reasoning_metadata": {},
+  "settings_applied": {},
+  "settings_status": {},
+  "error": "client_exception: Missing env var: ANTHROPIC_API_KEY",
+  "sha256_raw_response": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+  "sha256_extracted_text": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

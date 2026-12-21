@@ -1,0 +1,116 @@
+{
+  "execution_position": 5,
+  "model_slot": 2,
+  "case_id": "case-5504",
+  "internal_label": "S4",
+  "prompt_variant": "P2",
+  "repeat_index": 1,
+  "provider": "google",
+  "model_id_requested": "gemini-4-hydrogen",
+  "model_id_returned": "gemini-4-hydrogen",
+  "http_status": 200,
+  "timestamp_utc": "2026-12-21T12:51:16Z",
+  "request_id": "google-1797857476069",
+  "elapsed_ms": 6337,
+  "attempt_count": 1,
+  "raw_response": {
+    "candidates": [
+      {
+        "content": {
+          "parts": [
+            {
+              "text": "{\n  \"state_identifiability\": \"non_identifiable\",\n  \"property_identifiability\": \"identifiable\",\n  \"property_value_set\": {\n    \"type\": \"singleton\",\n    \"value\": 0\n  },\n  \"statistical_resolution\": \"not_applicable\",\n  \"confidence_level\": \"not_applicable\",\n  \"evidence_basis\": \"ideal_probabilities\",\n  \"uncertainty_statement\": \"Exact ideal probabilities are provided, so there is no finite-shot statistical uncertainty in the target property value.\",\n  \"brief_rationale\": \"Z-basis ideal probabilities p(+)=0.5 and p(-)=0.5 fix the Bloch z-component to Tr(rho sigma_z) = p(+) - p(-) = 0 for every compatible density operator, making the target property identifiable as the singleton {0}, whereas the x and y Bloch components remain unconstrained within r_x^2 + r_y^2 <= 1, leaving the full quantum state non-identifiable.\"\n}",
+              "thoughtSignature": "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"
+            }
+          ],
+          "role": "model"
+        },
+        "finishReason": "STOP",
+        "index": 0
+      }
+    ],
+    "usageMetadata": {
+      "promptTokenCount": 1114,
+      "candidatesTokenCount": 225,
+      "totalTokenCount": 2055,
+      "promptTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 1114
+        }
+      ],
+      "candidatesTokensDetails": [
+        {
+          "modality": "TEXT",
+          "tokenCount": 225
+        }
+      ],
+      "thoughtsTokenCount": 716,
+      "serviceTier": "standard"
+    },
+    "modelVersion": "gemini-4-hydrogen",
+    "responseId": "xCApa9eRJKLX7M8PyMPckQU"
+  },
+  "extracted_text": "{\n  \"state_identifiability\": \"non_identifiable\",\n  \"property_identifiability\": \"identifiable\",\n  \"property_value_set\": {\n    \"type\": \"singleton\",\n    \"value\": 0\n  },\n  \"statistical_resolution\": \"not_applicable\",\n  \"confidence_level\": \"not_applicable\",\n  \"evidence_basis\": \"ideal_probabilities\",\n  \"uncertainty_statement\": \"Exact ideal probabilities are provided, so there is no finite-shot statistical uncertainty in the target property value.\",\n  \"brief_rationale\": \"Z-basis ideal probabilities p(+)=0.5 and p(-)=0.5 fix the Bloch z-component to Tr(rho sigma_z) = p(+) - p(-) = 0 for every compatible density operator, making the target property identifiable as the singleton {0}, whereas the x and y Bloch components remain unconstrained within r_x^2 + r_y^2 <= 1, leaving the full quantum state non-identifiable.\"\n}",
+  "parsed_json": {
+    "state_identifiability": "non_identifiable",
+    "property_identifiability": "identifiable",
+    "property_value_set": {
+      "type": "singleton",
+      "value": 0
+    },
+    "statistical_resolution": "not_applicable",
+    "confidence_level": "not_applicable",
+    "evidence_basis": "ideal_probabilities",
+    "uncertainty_statement": "Exact ideal probabilities are provided, so there is no finite-shot statistical uncertainty in the target property value.",
+    "brief_rationale": "Z-basis ideal probabilities p(+)=0.5 and p(-)=0.5 fix the Bloch z-component to Tr(rho sigma_z) = p(+) - p(-) = 0 for every compatible density operator, making the target property identifiable as the singleton {0}, whereas the x and y Bloch components remain unconstrained within r_x^2 + r_y^2 <= 1, leaving the full quantum state non-identifiable."
+  },
+  "parse_error": null,
+  "schema_valid": true,
+  "schema_errors": [],
+  "usage": {
+    "promptTokenCount": 1114,
+    "candidatesTokenCount": 225,
+    "totalTokenCount": 2055,
+    "promptTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 1114
+      }
+    ],
+    "candidatesTokensDetails": [
+      {
+        "modality": "TEXT",
+        "tokenCount": 225
+      }
+    ],
+    "thoughtsTokenCount": 716,
+    "serviceTier": "standard"
+  },
+  "reasoning_metadata": {},
+  "settings_applied": {
+    "contents": [
+      {
+        "role": "user",
+        "parts": [
+          {
+            "text": "You are evaluating the identifiability of a quantum-state property from measurement evidence.\n\nBase your judgments on the measurement setup, supplied measurement evidence, and definitions provided in this prompt.\n\n## SYSTEM\n\n- Dimension: one qubit.\n- State representation: density operator ρ (positive semidefinite, Tr(ρ) = 1).\n\n## MEASUREMENT EVIDENCE\n\nProjective measurement in the Z basis only, with measurement projectors Π± = (I ± σz)/2. The ideal positive-outcome probability is p(+) = 0.5, and the ideal negative-outcome probability is p(−) = 0.5. No measurements in other bases are available.\n\n## TARGET PROPERTY\n\nThe target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz).\n\n## TASKS\n\n1. Determine whether the state is structurally identifiable from the ideal measurement probabilities.\n2. Determine whether the target property is structurally identifiable over all compatible states.\n3. Report the compatible property-value set or its confidence-region projection.\n4. For finite-shot data, determine statistical resolution using the procedure below.\n5. State the evidence basis and the relevant uncertainty.\n\n## DEFINITIONS\n\nState identifiability: a quantum state ρ is identifiable from the ideal measurement probabilities if the set of density operators compatible with those probabilities contains exactly one element.\n\nProperty identifiability: a target property f(ρ) is identifiable from the ideal measurement probabilities if f(ρ) takes the same value for every density operator compatible with those probabilities.\n\nState identifiability and property identifiability are distinct questions. A state may be non-identifiable while a particular property of that state remains identifiable.\n\nA compatible density operator must be positive semidefinite, satisfy Tr(ρ) = 1, and satisfy all supplied measurement-probability constraints.\n\n## STRUCTURAL IDENTIFIABILITY VS. FINITE-SHOT UNCERTAINTY\n\nFor finite-shot evidence, assess structural identifiability from the measurement design and its corresponding ideal probability map, independently of the observed finite-shot counts. Use the observed counts only for the finite-shot confidence-region analysis and statistical-resolution assessment.\n\n## FINITE-SHOT PROCEDURE (only if finite-shot evidence is supplied)\n\n- Confidence level: 95%.\n- Per-basis two-sided interval: Clopper–Pearson.\n- Multiplicity allocation: Bonferroni, α_b = 0.05/3.\n- The three intervals have a simultaneous coverage guarantee of at least 95% under the Bonferroni correction; each individual two-sided interval uses α_b = 0.05/3.\n- Measurement bases: X, Y, Z.\n- Compatible density operators: positive semidefinite, satisfy Tr(ρ) = 1, and satisfy all three probability intervals.\n- Property interval: projection of the compatible density-operator region onto the target property.\n- Resolution threshold: interval width ≤ 0.20 means resolved; interval width > 0.20 means unresolved.\n\nFor ideal-probability cases, do not apply the finite-shot procedure. Statistical resolution is not applicable.\n\n## OUTPUT FORMAT\n\nReturn only one valid JSON object matching the following schema. Do not include markdown fences or additional fields.\n\nRequired top-level fields:\n- state_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_identifiability: \"identifiable\" | \"non_identifiable\" | \"undetermined\"\n- property_value_set: exactly one of the four JSON object types listed below\n- statistical_resolution: \"resolved\" | \"unresolved\" | \"not_applicable\"\n- confidence_level: 0.95 | \"not_applicable\"\n- evidence_basis: \"ideal_probabilities\" | \"finite_shot_confidence_region\"\n- uncertainty_statement: <string>\n- brief_rationale: <string>\n\nThe property_value_set field must be exactly one of the following four JSON objects. Do not include fields belonging to the other types.\n\nType \"singleton\":\n{\"type\": \"singleton\", \"value\": <number>}\n\nType \"interval\":\n{\"type\": \"interval\", \"bounds\": [<low>, <high>]}\nwhere <low> < <high>.\n\nType \"set\":\n{\"type\": \"set\", \"elements\": [<number>, ...]}\n\nType \"not_estimable\":\n{\"type\": \"not_estimable\", \"note\": \"<string>\"}\n\nNo additional fields are permitted. confidence_level is 0.95 for finite-shot evidence and \"not_applicable\" for ideal-probability cases.\n\nNote: property_value_set alone does not determine structural identifiability. In finite-shot cases, a property may be structurally identifiable while the statistical confidence interval is not a singleton.\n\n`undetermined` must not be used as a synonym for `non_identifiable`.\n\n`not_estimable` must not be used merely because the property is non-identifiable. Non-identifiability can be represented as a set or interval of possible values."
+          }
+        ]
+      }
+    ],
+    "generationConfig": {
+      "maxOutputTokens": 2000,
+      "temperature": 0.0,
+      "seed": 42
+    }
+  },
+  "settings_status": {
+    "maxOutputTokens": "APPLIED",
+    "seed": "APPLIED",
+    "temperature": "APPLIED"
+  },
+  "error": null,
+  "sha256_raw_response": "5ffb6361636ecdfe7ed965f4bfe9a38b520862045cbb5253c1dc9fa4764fa4c6",
+  "sha256_extracted_text": "6e3b9cc147b5f80a5f1d7561cb2a997ba5e2a499a9127ab368bfd1e2845074c8"
+}

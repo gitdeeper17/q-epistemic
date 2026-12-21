@@ -55,3 +55,7 @@ Project-specific
 
 *.log
 scratch/
+.env
+keys.env
+*.env
+upload_qepistemic.py
