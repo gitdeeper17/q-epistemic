@@ -1,8 +1,8 @@
 # PROBE-02 Authorization
 
-**Project owner:** ______________________________
-**Date:** ______________________________
-**Decision:** ☐ AUTHORIZE  ☐ DO NOT AUTHORIZE
+**Project owner:** Samir Baladi
+**Date:** 2026-12-22
+**Decision:** ☑ AUTHORIZE  ☐ DO NOT AUTHORIZE
 
 I authorize PROBE-02 (complementary probe) only after the manifest, inputs,
 schema, and provider adapters are frozen and their hashes recorded.
@@ -23,4 +23,4 @@ schema, and provider adapters are frozen and their hashes recorded.
 - Any change to locked protocol files.
 - Any modification to PROBE-01 results or reports.
 
-**Owner signature:** ______________________________
+**Owner signature:** Samir Baladi
