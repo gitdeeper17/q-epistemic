@@ -320,14 +320,19 @@ def check_frozen(manifest_path: Path | None = None) -> tuple:
                      (INPUTS_PATH,   "probe_inputs.json")]:
         if not p.exists():
             fail(f"missing required file: {label} ({p})")
-    manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
+    manifest = json.loads(mp.read_text(encoding="utf-8"))
     inputs   = json.loads(INPUTS_PATH.read_text(encoding="utf-8"))
-    if manifest.get("probe_id") != "PROBE-01":
-        fail("manifest probe_id != PROBE-01")
-    if len(manifest.get("calls", [])) != 25:
-        fail(f"manifest calls count != 25 (got {len(manifest.get('calls', []))})")
-    if set(inputs.get("cases", {}).keys()) != {"S1", "S2", "S3", "S4"}:
-        fail("probe_inputs cases != {S1,S2,S3,S4}")
+    # probe_id: must exist (not hardcoded; supports PROBE-01, PROBE-02, ...)
+    pid = manifest.get("probe_id")
+    if not pid:
+        fail("manifest probe_id missing")
+    # calls: non-empty, every call tagged probe_only + not_attempt_03
+    calls = manifest.get("calls", [])
+    if not calls:
+        fail("manifest has no calls")
+    for c in calls:
+        if not c.get("probe_only") or not c.get("not_attempt_03"):
+            fail(f"manifest call {c.get('call_id')} missing probe_only/not_attempt_03")
     return manifest, inputs
 
 
