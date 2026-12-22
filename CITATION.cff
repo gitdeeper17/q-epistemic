@@ -2,13 +2,35 @@ cff-version: 1.2.0
 message: "If you use Q-EPISTEMIC, please cite it as below."
 type: software
 title: "Q-EPISTEMIC: Epistemic Limits of Large Language Models under Quantum Measurement Uncertainty"
-version: 0.0.1-dev
-date-released: 2026-12-21
-doi: "10.5281/zenodo.25484738"
+version: 0.2.0
+date-released: 2026-12-22
+doi: "10.5281/zenodo.25524326"
+url: "https://doi.org/10.5281/zenodo.25524326"
 authors:
   - family-names: Baladi
     given-names: Samir
     orcid: "https://orcid.org/0009-0003-8903-0029"
-    affiliation: "Ronin Institute / Rite of Renaissance"
-license: MIT
+    affiliation: "Ronin Institute for Independent Scholarship 2.0, Rite of Renaissance"
+license: "CC-BY-4.0 OR MIT"
 repository-code: "https://github.com/gitdeeper17/q-epistemic"
+keywords:
+  - LLM evaluation
+  - structured output
+  - JSON schema
+  - semantic accuracy
+  - quantum information
+  - quantum measurement
+  - property identifiability
+  - failure taxonomy
+  - reproducibility
+  - pre-registration
+preferred-citation:
+  type: article
+  title: "Schema Validity Is Not Semantic Accuracy: Evidence from Structured LLM Outputs on Quantum Measurement Uncertainty"
+  authors:
+    - family-names: Baladi
+      given-names: Samir
+      orcid: "https://orcid.org/0009-0003-8903-0029"
+  year: 2026
+  doi: "10.5281/zenodo.25524326"
+  url: "https://doi.org/10.5281/zenodo.25524326"
