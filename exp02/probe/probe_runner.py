@@ -42,9 +42,9 @@ from pathlib import Path
 # ─── Paths ───────────────────────────────────────────────────────────────────
 
 THIS_FILE = Path(__file__).resolve()
-EXP02 = THIS_FILE.parents[1]           # exp02/
-EXP01 = EXP02.parent                    # exp01/
-REPO  = EXP01.parent                    # repo root
+REPO  = THIS_FILE.parents[2]            # q-epistemic/
+EXP02 = THIS_FILE.parents[1]            # exp02/
+EXP01 = REPO / "exp01"                  # q-epistemic/exp01/
 
 PROBE_DIR      = EXP02 / "probe"
 STARTER_DIR    = PROBE_DIR / "PROBE-01_starter"
@@ -276,10 +276,11 @@ def try_parse_model_json(text: str):
 
 # ─── Preflight ───────────────────────────────────────────────────────────────
 
-def check_authorization() -> None:
-    if not AUTH_PATH.exists():
-        fail(f"authorization file missing: {AUTH_PATH}")
-    content = AUTH_PATH.read_text(encoding="utf-8")
+def check_authorization(auth_path: Path | None = None) -> None:
+    ap = auth_path if auth_path is not None else AUTH_PATH
+    if not ap.exists():
+        fail(f"authorization file missing: {ap}")
+    content = ap.read_text(encoding="utf-8")
 
     # 1. Must have AUTHORIZE checkbox CHECKED
     if "\u2611 AUTHORIZE" not in content:
@@ -312,8 +313,9 @@ def check_authorization() -> None:
         fail("project owner name not filled in PROBE-01_AUTHORIZATION.md")
 
 
-def check_frozen() -> tuple:
-    for p, label in [(MANIFEST_PATH, "probe_manifest.json"),
+def check_frozen(manifest_path: Path | None = None) -> tuple:
+    mp = manifest_path if manifest_path is not None else MANIFEST_PATH
+    for p, label in [(mp,            "manifest file"),
                      (PLAN_PATH,     "PROBE_PLAN_v0.2.0.md"),
                      (INPUTS_PATH,   "probe_inputs.json")]:
         if not p.exists():
@@ -329,9 +331,9 @@ def check_frozen() -> tuple:
     return manifest, inputs
 
 
-def preflight() -> tuple:
-    check_authorization()
-    manifest, inputs = check_frozen()
+def preflight(auth_path: Path | None = None, manifest_path: Path | None = None) -> tuple:
+    check_authorization(auth_path)
+    manifest, inputs = check_frozen(manifest_path)
     return manifest, inputs
 
 
@@ -493,21 +495,58 @@ def execute_call(call: dict, client, prompt: str, timeout_s: int = TIMEOUT_S) ->
     return record
 
 
+
+
+def maybe_throttle(call: dict) -> None:
+    """Sleep for call['throttle_after_s'] if present and > 0."""
+    t = call.get("throttle_after_s", 0)
+    if t and t > 0:
+        print(f"    throttle: sleeping {t}s")
+        time.sleep(t)
+
+# ─── PROBE-02 additions ──────────────────────────────────────────────────────
+
+def resolve_paths(manifest_arg: str | None, results_dir_arg: str | None) -> tuple:
+    """Return (manifest_path, results_dir) for the current probe.
+    Defaults preserve PROBE-01 behavior (manifest in starter dir, results dir)."""
+    if manifest_arg:
+        mp = Path(manifest_arg).resolve()
+    else:
+        mp = MANIFEST_PATH
+    if results_dir_arg:
+        rd = Path(results_dir_arg).resolve()
+    else:
+        rd = RESULTS_DIR
+    return mp, rd
+
+
 # ─── Main ────────────────────────────────────────────────────────────────────
 
 def main():
-    ap = argparse.ArgumentParser(description="PROBE-01 runner")
+    ap = argparse.ArgumentParser(description="PROBE-01 / PROBE-02 runner")
     grp = ap.add_mutually_exclusive_group(required=True)
     grp.add_argument("--dry-run", action="store_true",
                      help="Show plan and preflight; no API calls")
     grp.add_argument("--execute", action="store_true",
-                     help="Requires signed authorization; runs 25 calls")
+                     help="Requires signed authorization; runs manifest calls")
     ap.add_argument("--timeout-s", type=int, default=TIMEOUT_S)
+    ap.add_argument("--manifest", type=str, default=None,
+                    help="Path to probe manifest (default: PROBE-01 starter)")
+    ap.add_argument("--auth", type=str, default=None,
+                    help="Path to authorization file (default: PROBE-01)")
+    ap.add_argument("--results-dir", type=str, default=None,
+                    help="Results directory (default: exp02/probe/results)")
+    ap.add_argument("--results-prefix", type=str, default="PROBE-01",
+                    help="Filename prefix for results (default: PROBE-01)")
     args = ap.parse_args()
 
     # Preflight always runs first (fails closed on missing authorization)
+    manifest_path = Path(args.manifest).resolve() if args.manifest else MANIFEST_PATH
+    auth_path = Path(args.auth).resolve() if args.auth else AUTH_PATH
+    results_dir = Path(args.results_dir).resolve() if args.results_dir else RESULTS_DIR
+    results_prefix = args.results_prefix
     try:
-        manifest, inputs = preflight()
+        manifest, inputs = preflight(auth_path, manifest_path)
     except SystemExit:
         raise
     except Exception as e:
@@ -527,9 +566,9 @@ def main():
     # --execute
     if not args.execute:
         fail("no mode selected")
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    raw_path = RESULTS_DIR / "PROBE-01_results.jsonl"
-    summary_path = RESULTS_DIR / "PROBE-01_summary.json"
+    results_dir.mkdir(parents=True, exist_ok=True)
+    raw_path = results_dir / f"{results_prefix}_results.jsonl"
+    summary_path = results_dir / f"{results_prefix}_summary.json"
 
     # Append-only raw file: open once, write raw record immediately after each call
     run_started = now_utc()
@@ -559,9 +598,10 @@ def main():
                 }
             raw_f.write(json.dumps(rec, ensure_ascii=False) + "\n")
             raw_f.flush()
-            print(f"[{c['call_id']:>2}/25] provider={provider:<10} "
+            print(f"[{c['call_id']:>2}/{len(calls)}] provider={provider:<10} "
                   f"http={rec.get('http_status','-')} "
                   f"quarantine={rec.get('quarantine_category')}")
+            maybe_throttle(c)
 
     # Derive summary from the raw file (append-only raw precedes any derivation)
     n_valid_schema = 0
@@ -598,7 +638,8 @@ def main():
             d["transport"] += 1
 
     summary = {
-        "probe_id": "PROBE-01",
+        "probe_id": results_prefix,
+        "manifest": str(manifest_path),
         "run_started_utc": run_started,
         "run_finished_utc": now_utc(),
         "validator_version": VALIDATOR_VERSION,

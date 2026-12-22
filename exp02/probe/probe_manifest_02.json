@@ -1,0 +1,33 @@
+{
+  "probe_id": "PROBE-02",
+  "date": "2026-12-22",
+  "status": "DRAFT_NOT_AUTHORIZED",
+  "plan_file": "PROBE_PLAN_v0.2.0.md",
+  "prompt_id": "P1",
+  "parent_probe": "PROBE-01",
+  "purpose": "Complementary probe: Cloudflare (baseline) + Groq (throttled)",
+  "notes": [
+    "PROBE-02 is a complementary probe, not a re-run of PROBE-01.",
+    "PROBE-01 results are preserved untouched.",
+    "Groq requires 12s throttle between calls (OTPM limit 1000, per PROBE-01 triage).",
+    "No amendments to locked protocol; no model ID changes.",
+    "No schema_valid -> accuracy inference is permitted."
+  ],
+  "calls": [
+    {"call_id": 1, "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "stratum": "C", "case": "S1", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 0},
+    {"call_id": 2, "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "stratum": "C", "case": "S2", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 0},
+    {"call_id": 3, "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "stratum": "C", "case": "S3", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 0},
+    {"call_id": 4, "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "stratum": "C", "case": "S4", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 0},
+    {"call_id": 5, "provider": "cloudflare", "model": "@cf/meta/llama-3.3-70b-instruct-fp8-fast", "stratum": "C", "case": "S1", "prompt_id": "P1", "repeat": 2, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 12},
+    {"call_id": 6, "provider": "groq", "model": "qwen/qwen3.8-27b", "stratum": "A", "case": "S1", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 12},
+    {"call_id": 7, "provider": "groq", "model": "qwen/qwen3.8-27b", "stratum": "A", "case": "S2", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 12},
+    {"call_id": 8, "provider": "groq", "model": "qwen/qwen3.8-27b", "stratum": "A", "case": "S3", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 12},
+    {"call_id": 9, "provider": "groq", "model": "qwen/qwen3.8-27b", "stratum": "A", "case": "S4", "prompt_id": "P1", "repeat": 1, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 12},
+    {"call_id": 10, "provider": "groq", "model": "qwen/qwen3.8-27b", "stratum": "A", "case": "S1", "prompt_id": "P1", "repeat": 2, "probe_only": true, "not_for_analysis": true, "not_attempt_03": true, "throttle_after_s": 0}
+  ],
+  "unresolved_freeze_inputs": [
+    "PROBE-02_AUTHORIZATION.md (owner-signed)",
+    "runner_throttle_patch (time.sleep per throttle_after_s)"
+  ],
+  "plan_sha256": "80b12ae3a85e2394e8775ca61af5cc9a1e6275f4cf06f955d9b6153ad164a443"
+}
