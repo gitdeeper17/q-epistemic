@@ -1,0 +1,183 @@
+@page {
+  size: A4;
+  margin: 2cm 2cm 2.5cm 2cm;
+  @bottom-center {
+    content: counter(page) " / " counter(pages);
+    font-size: 9pt;
+    color: #666;
+  }
+}
+
+body {
+  font-family: 'Times New Roman', 'DejaVu Serif', serif;
+  font-size: 11pt;
+  line-height: 1.45;
+  color: #111;
+  max-width: 100%;
+  hyphens: auto;
+}
+
+h1 {
+  font-size: 20pt;
+  font-weight: bold;
+  margin-top: 0;
+  margin-bottom: 0.3em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+h1.title {
+  margin-top: 0;
+}
+
+h2 {
+  font-size: 14pt;
+  margin-top: 1.6em;
+  margin-bottom: 0.6em;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 0.2em;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 12pt;
+  margin-top: 1.2em;
+  margin-bottom: 0.4em;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 11pt;
+  font-weight: bold;
+  margin-top: 1em;
+  margin-bottom: 0.3em;
+}
+
+p {
+  margin: 0.5em 0;
+  text-align: justify;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0.8em 0;
+  font-size: 9pt;
+  page-break-inside: avoid;
+}
+
+th, td {
+  border: 1px solid #999;
+  padding: 4px 6px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+code {
+  background: #f5f5f5;
+  padding: 1px 4px;
+  border-radius: 3px;
+  font-size: 9.5pt;
+  font-family: 'DejaVu Sans Mono', monospace;
+}
+
+pre {
+  background: #f5f5f5;
+  padding: 8px;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 9pt;
+  font-family: 'DejaVu Sans Mono', monospace;
+  page-break-inside: avoid;
+}
+
+blockquote {
+  border-left: 3px solid #ccc;
+  margin: 0.8em 0;
+  padding: 0.2em 1em;
+  color: #444;
+  font-style: italic;
+}
+
+ul, ol {
+  margin: 0.5em 0;
+  padding-left: 1.5em;
+}
+
+li {
+  margin: 0.15em 0;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #ccc;
+  margin: 1.5em 0;
+}
+
+/* Title block */
+header#title-block-header {
+  text-align: center;
+  margin-bottom: 2em;
+}
+
+header#title-block-header h1.title {
+  font-size: 22pt;
+  border: none;
+  margin-bottom: 0.5em;
+}
+
+header#title-block-header p.author {
+  font-size: 13pt;
+  font-weight: bold;
+  margin: 0.5em 0 0.2em 0;
+}
+
+header#title-block-header p.date {
+  font-size: 11pt;
+  margin: 0.2em 0;
+  color: #444;
+}
+
+/* TOC */
+nav#TOC {
+  margin: 1.5em 0;
+  padding: 1em 1.5em;
+  background: #f9f9f9;
+  border-radius: 4px;
+  font-size: 10pt;
+}
+
+nav#TOC ul {
+  list-style: none;
+  padding-left: 1em;
+}
+
+nav#TOC > ul {
+  padding-left: 0;
+}
+
+nav#TOC a {
+  color: #111;
+  text-decoration: none;
+}
+
+nav#TOC a:hover {
+  text-decoration: underline;
+}
+
+/* References */
+ol.references {
+  list-style: decimal;
+  padding-left: 1.6em;
+}
+
+ol.references li {
+  margin-bottom: 0.35em;
+  font-size: 10pt;
+  text-align: justify;
+}

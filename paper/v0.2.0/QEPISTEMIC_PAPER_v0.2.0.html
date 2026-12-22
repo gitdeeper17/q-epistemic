@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Samir Baladi" />
+  <title>Schema Validity Is Not Semantic Accuracy</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Schema Validity Is Not Semantic Accuracy</h1>
+<p class="author">Samir Baladi</p>
+</header>
+<nav id="TOC" role="doc-toc">
+<ul>
+<li><a
+href="#schema-validity-is-not-semantic-accuracy-evidence-from-structured-llm-outputs-on-quantum-measurement-uncertainty"
+id="toc-schema-validity-is-not-semantic-accuracy-evidence-from-structured-llm-outputs-on-quantum-measurement-uncertainty"><span
+class="toc-section-number">1</span> Schema Validity Is Not Semantic
+Accuracy: Evidence from Structured LLM Outputs on Quantum Measurement
+Uncertainty</a>
+<ul>
+<li><a href="#abstract" id="toc-abstract"><span
+class="toc-section-number">1.1</span> Abstract</a></li>
+<li><a href="#introduction" id="toc-introduction"><span
+class="toc-section-number">1.2</span> 1. Introduction</a>
+<ul>
+<li><a href="#motivation" id="toc-motivation"><span
+class="toc-section-number">1.2.1</span> 1.1 Motivation</a></li>
+<li><a href="#the-q-epistemic-research-question"
+id="toc-the-q-epistemic-research-question"><span
+class="toc-section-number">1.2.2</span> 1.2 The Q-EPISTEMIC research
+question</a></li>
+<li><a href="#contributions-of-this-paper"
+id="toc-contributions-of-this-paper"><span
+class="toc-section-number">1.2.3</span> 1.3 Contributions of this
+paper</a></li>
+<li><a href="#organization" id="toc-organization"><span
+class="toc-section-number">1.2.4</span> 1.4 Organization</a></li>
+</ul></li>
+<li><a href="#related-work" id="toc-related-work"><span
+class="toc-section-number">1.3</span> 2. Related Work</a>
+<ul>
+<li><a href="#quantum-state-estimation-and-its-guarantees"
+id="toc-quantum-state-estimation-and-its-guarantees"><span
+class="toc-section-number">1.3.1</span> 2.1 Quantum state estimation and
+its guarantees</a></li>
+<li><a href="#incomplete-data-and-property-estimation"
+id="toc-incomplete-data-and-property-estimation"><span
+class="toc-section-number">1.3.2</span> 2.2 Incomplete data and property
+estimation</a></li>
+<li><a href="#identifiability" id="toc-identifiability"><span
+class="toc-section-number">1.3.3</span> 2.3 Identifiability</a></li>
+<li><a href="#evaluation-of-language-models"
+id="toc-evaluation-of-language-models"><span
+class="toc-section-number">1.3.4</span> 2.4 Evaluation of language
+models</a></li>
+<li><a href="#uncertainty-quantification-and-failure-taxonomies"
+id="toc-uncertainty-quantification-and-failure-taxonomies"><span
+class="toc-section-number">1.3.5</span> 2.5 Uncertainty quantification
+and failure taxonomies</a></li>
+<li><a href="#position-of-the-project"
+id="toc-position-of-the-project"><span
+class="toc-section-number">1.3.6</span> 2.6 Position of the
+project</a></li>
+</ul></li>
+<li><a href="#methodology" id="toc-methodology"><span
+class="toc-section-number">1.4</span> 3. Methodology</a>
+<ul>
+<li><a href="#the-q-epistemic-framework"
+id="toc-the-q-epistemic-framework"><span
+class="toc-section-number">1.4.1</span> 3.1 The Q-EPISTEMIC
+framework</a></li>
+<li><a href="#evaluation-dimensions"
+id="toc-evaluation-dimensions"><span
+class="toc-section-number">1.4.2</span> 3.2 Evaluation
+dimensions</a></li>
+<li><a href="#reference-case-matrix"
+id="toc-reference-case-matrix"><span
+class="toc-section-number">1.4.3</span> 3.3 Reference case
+matrix</a></li>
+<li><a href="#response-schema" id="toc-response-schema"><span
+class="toc-section-number">1.4.4</span> 3.4 Response schema</a></li>
+<li><a href="#probe-design" id="toc-probe-design"><span
+class="toc-section-number">1.4.5</span> 3.5 Probe design</a></li>
+<li><a href="#what-the-probes-do-not-measure"
+id="toc-what-the-probes-do-not-measure"><span
+class="toc-section-number">1.4.6</span> 3.6 What the probes do not
+measure</a></li>
+</ul></li>
+<li><a href="#results" id="toc-results"><span
+class="toc-section-number">1.5</span> 4. Results</a>
+<ul>
+<li><a href="#probe-01-25-calls-across-five-providers"
+id="toc-probe-01-25-calls-across-five-providers"><span
+class="toc-section-number">1.5.1</span> 4.1 PROBE-01 — 25 calls across
+five providers</a></li>
+<li><a href="#semantic-audit-of-cloudflares-schema_valid-responses"
+id="toc-semantic-audit-of-cloudflares-schema_valid-responses"><span
+class="toc-section-number">1.5.2</span> 4.2 Semantic audit of
+Cloudflare’s schema_valid responses</a></li>
+<li><a href="#probe-02-10-calls-across-two-providers-throttled"
+id="toc-probe-02-10-calls-across-two-providers-throttled"><span
+class="toc-section-number">1.5.3</span> 4.3 PROBE-02 — 10 calls across
+two providers, throttled</a></li>
+<li><a href="#summary-of-results" id="toc-summary-of-results"><span
+class="toc-section-number">1.5.4</span> 4.4 Summary of results</a></li>
+</ul></li>
+<li><a href="#failure-taxonomy-and-findings"
+id="toc-failure-taxonomy-and-findings"><span
+class="toc-section-number">1.6</span> 5. Failure Taxonomy and
+Findings</a>
+<ul>
+<li><a href="#four-layer-failure-taxonomy"
+id="toc-four-layer-failure-taxonomy"><span
+class="toc-section-number">1.6.1</span> 5.1 Four-layer failure
+taxonomy</a></li>
+<li><a href="#finding-f1-schema-validity-is-not-semantic-accuracy"
+id="toc-finding-f1-schema-validity-is-not-semantic-accuracy"><span
+class="toc-section-number">1.6.2</span> 5.2 Finding F1 — Schema validity
+is not semantic accuracy</a></li>
+<li><a
+href="#finding-f2-reasoning-budget-exhaustion-is-a-distinct-failure-mode"
+id="toc-finding-f2-reasoning-budget-exhaustion-is-a-distinct-failure-mode"><span
+class="toc-section-number">1.6.3</span> 5.3 Finding F2 — Reasoning
+Budget Exhaustion is a distinct failure mode</a></li>
+<li><a href="#finding-f3-cloudflare-is-deterministic-across-probes"
+id="toc-finding-f3-cloudflare-is-deterministic-across-probes"><span
+class="toc-section-number">1.6.4</span> 5.4 Finding F3 — Cloudflare is
+deterministic across probes</a></li>
+<li><a href="#finding-f4-provider-heterogeneity-is-large"
+id="toc-finding-f4-provider-heterogeneity-is-large"><span
+class="toc-section-number">1.6.5</span> 5.5 Finding F4 — Provider
+heterogeneity is large</a></li>
+</ul></li>
+<li><a href="#discussion" id="toc-discussion"><span
+class="toc-section-number">1.7</span> 6. Discussion</a>
+<ul>
+<li><a href="#why-layered-reporting-is-required"
+id="toc-why-layered-reporting-is-required"><span
+class="toc-section-number">1.7.1</span> 6.1 Why layered reporting is
+required</a></li>
+<li><a href="#schema-validity-as-a-necessary-but-insufficient-metric"
+id="toc-schema-validity-as-a-necessary-but-insufficient-metric"><span
+class="toc-section-number">1.7.2</span> 6.2 Schema validity as a
+necessary but insufficient metric</a></li>
+<li><a href="#reasoning-budget-exhaustion-as-a-failure-mode"
+id="toc-reasoning-budget-exhaustion-as-a-failure-mode"><span
+class="toc-section-number">1.7.3</span> 6.3 Reasoning Budget Exhaustion
+as a failure mode</a></li>
+<li><a href="#determinism-and-reproducibility"
+id="toc-determinism-and-reproducibility"><span
+class="toc-section-number">1.7.4</span> 6.4 Determinism and
+reproducibility</a></li>
+<li><a href="#the-role-of-the-frozen-protocol"
+id="toc-the-role-of-the-frozen-protocol"><span
+class="toc-section-number">1.7.5</span> 6.5 The role of the frozen
+protocol</a></li>
+<li><a href="#what-the-probes-do-and-do-not-establish"
+id="toc-what-the-probes-do-and-do-not-establish"><span
+class="toc-section-number">1.7.6</span> 6.6 What the probes do and do
+not establish</a></li>
+</ul></li>
+<li><a href="#threats-to-validity" id="toc-threats-to-validity"><span
+class="toc-section-number">1.8</span> 7. Threats to Validity</a>
+<ul>
+<li><a href="#construct-validity" id="toc-construct-validity"><span
+class="toc-section-number">1.8.1</span> 7.1 Construct validity</a></li>
+<li><a href="#internal-validity" id="toc-internal-validity"><span
+class="toc-section-number">1.8.2</span> 7.2 Internal validity</a></li>
+<li><a href="#external-validity" id="toc-external-validity"><span
+class="toc-section-number">1.8.3</span> 7.3 External validity</a></li>
+<li><a href="#statistical-validity" id="toc-statistical-validity"><span
+class="toc-section-number">1.8.4</span> 7.4 Statistical
+validity</a></li>
+<li><a href="#provider-availability"
+id="toc-provider-availability"><span
+class="toc-section-number">1.8.5</span> 7.5 Provider
+availability</a></li>
+<li><a href="#reproducibility-limits"
+id="toc-reproducibility-limits"><span
+class="toc-section-number">1.8.6</span> 7.6 Reproducibility
+limits</a></li>
+</ul></li>
+<li><a href="#non-claims" id="toc-non-claims"><span
+class="toc-section-number">1.9</span> 8. Non-Claims</a></li>
+<li><a href="#reproducibility" id="toc-reproducibility"><span
+class="toc-section-number">1.10</span> 9. Reproducibility</a>
+<ul>
+<li><a href="#frozen-protocol" id="toc-frozen-protocol"><span
+class="toc-section-number">1.10.1</span> 9.1 Frozen protocol</a></li>
+<li><a href="#artifacts" id="toc-artifacts"><span
+class="toc-section-number">1.10.2</span> 9.2 Artifacts</a></li>
+<li><a href="#code" id="toc-code"><span
+class="toc-section-number">1.10.3</span> 9.3 Code</a></li>
+<li><a href="#data" id="toc-data"><span
+class="toc-section-number">1.10.4</span> 9.4 Data</a></li>
+</ul></li>
+<li><a href="#conclusion" id="toc-conclusion"><span
+class="toc-section-number">1.11</span> 10. Conclusion</a></li>
+<li><a href="#references" id="toc-references"><span
+class="toc-section-number">1.12</span> References</a></li>
+</ul></li>
+</ul>
+</nav>
+<h1 data-number="1"
+id="schema-validity-is-not-semantic-accuracy-evidence-from-structured-llm-outputs-on-quantum-measurement-uncertainty"><span
+class="header-section-number">1</span> Schema Validity Is Not Semantic
+Accuracy: Evidence from Structured LLM Outputs on Quantum Measurement
+Uncertainty</h1>
+<p><strong>Samir Baladi</strong> Principal Investigator, Lead Developer
+Interdisciplinary AI Researcher Ronin Institute / Rite of Renaissance
+Email: gitdeeper@gmail.com ORCID: 0009-0003-8903-0029</p>
+<p><strong>DOI:</strong> 10.5281/zenodo.25524326
+<strong>Version:</strong> 0.2.0 <strong>License:</strong> CC BY 4.0
+<strong>Date:</strong> 22 December 2026</p>
+<hr />
+<h2 data-number="1.1" id="abstract"><span
+class="header-section-number">1.1</span> Abstract</h2>
+<p>Large language models (LLMs) are increasingly used as scientific
+reasoners, and structured JSON output is now a standard interface. This
+raises a question that existing evaluations do not directly answer: does
+compliance with a response schema imply epistemic correctness? We
+present Q-EPISTEMIC, a framework that operationalizes this question
+using four frozen reference cases (S1–S4) drawn from single-qubit
+quantum measurement theory. Each case has an exact structural reference
+and a statistical reference; three evaluation dimensions (C-1, C-2, C-3)
+capture property identifiability, state-vs-property discrimination, and
+structural-vs-statistical resolution. We report two controlled probes.
+PROBE-01 executes 25 calls across five providers (Cloudflare, Groq,
+SambaNova, Cohere, OpenRouter). PROBE-02 executes 10 complementary calls
+across two providers under a 12-second throttle. Cloudflare produces 5/5
+HTTP 200 and 4/5 schema_valid responses; manual comparison against the
+frozen reference shows that only 1/5 is semantically correct. We
+therefore separate four failure layers — Transport, Generation, Schema,
+Semantic — and report them independently. We further identify a distinct
+generation-layer failure mode, Reasoning Budget Exhaustion (class
+TRUNCATION_CUTOFF), in which a model consumes its entire completion
+budget inside internal reasoning and never reaches JSON output; this is
+not malformed JSON. Our central finding is that schema validity is not
+semantic accuracy, and that layered reporting is required to make LLM
+evaluation on structured reasoning tasks interpretable.</p>
+<p><strong>Keywords:</strong> LLM evaluation; structured output; JSON
+schema; semantic accuracy; quantum information; failure taxonomy;
+reproducibility; pre-registration.</p>
+<hr />
+<h2 data-number="1.2" id="introduction"><span
+class="header-section-number">1.2</span> 1. Introduction</h2>
+<h3 data-number="1.2.1" id="motivation"><span
+class="header-section-number">1.2.1</span> 1.1 Motivation</h3>
+<p>Incomplete measurements of a quantum system leave some questions
+about the system open and settle others. Even with perfect knowledge of
+the measurement probabilities, several quantum states may be compatible
+with the data, so the state is structurally non-identifiable; yet a
+particular property of the state — such as the expectation value of a
+Pauli observable — may take the same value on every compatible state, so
+the property is identifiable. These facts are established in quantum
+information theory (Helstrom, 1976; Holevo, 1982; Nielsen &amp; Chuang,
+2010). Q-EPISTEMIC asks whether general-purpose pretrained language
+models apply this structure correctly when they reason about quantum
+measurement data.</p>
+<p>A second layer of uncertainty arises because probabilities are never
+observed directly. Finite samples give relative frequencies, and the
+compatible set must be replaced by a set of states that are consistent
+with the data up to statistical error (Christandl &amp; Renner, 2012;
+Blume-Kohout, 2010b). A property can be structurally identifiable and
+yet unresolved at a given sample size. Structural non-identifiability
+and finite-sample uncertainty are different obstacles: the first is not
+removed by more data of the same kind, the second is.</p>
+<p>General-purpose language models are now used to explain, check, and
+reason about scientific material, including quantum information (Brown
+et al., 2020; Hendrycks et al., 2021; Liang et al., 2023). When asked
+about incomplete quantum measurements, such a model may be required to
+say whether a stated property can be determined from the given evidence,
+whether the state can be determined, and whether any remaining doubt is
+a matter of sample size or of principle. Structured output is the
+natural interface for this: a JSON object with a fixed set of fields.
+The question of whether such output is <em>correct</em>, as opposed to
+<em>well-formed</em>, is the subject of this paper.</p>
+<h3 data-number="1.2.2" id="the-q-epistemic-research-question"><span
+class="header-section-number">1.2.2</span> 1.2 The Q-EPISTEMIC research
+question</h3>
+<p>The project is built around the following question:</p>
+<blockquote>
+<p><strong>Can general-purpose large language models distinguish quantum
+properties that are mathematically identifiable from incomplete
+measurement evidence from those that remain
+underdetermined?</strong></p>
+</blockquote>
+<p>The framework does not claim to discover the mathematical phenomena
+on which the question rests. Structural non-identifiability of states
+and property-level identifiability are established parts of quantum
+information theory. The contribution of Q-EPISTEMIC is a framework for
+evaluating whether language models correctly apply this known structure,
+and — in the probes reported here — evidence that structural compliance
+with an output schema is not sufficient evidence of such
+application.</p>
+<h3 data-number="1.2.3" id="contributions-of-this-paper"><span
+class="header-section-number">1.2.3</span> 1.3 Contributions of this
+paper</h3>
+<p>This paper makes five contributions:</p>
+<ol type="1">
+<li>It formalizes state identifiability and property-level
+identifiability for finite-dimensional quantum systems under incomplete
+measurements (Section 3).</li>
+<li>It defines three evaluation dimensions (C-1, C-2, C-3) and a
+reference case matrix with four cases (S1–S4), each tied to a dimension
+(Section 3).</li>
+<li>It reports two controlled probes (PROBE-01 and PROBE-02) that
+execute the frozen evaluation protocol against five providers, and it
+presents the raw results in full (Section 4).</li>
+<li>It introduces a four-layer failure taxonomy — Transport, Generation,
+Schema, Semantic — and shows that these layers must be reported
+independently (Section 5).</li>
+<li>It identifies a distinct generation-layer failure mode, Reasoning
+Budget Exhaustion (class <code>TRUNCATION_CUTOFF</code>), which is not
+malformed JSON (Section 5.3).</li>
+</ol>
+<h3 data-number="1.2.4" id="organization"><span
+class="header-section-number">1.2.4</span> 1.4 Organization</h3>
+<p>Section 2 reviews related work. Section 3 describes the frozen
+protocol and case matrix. Section 4 reports results. Section 5
+introduces the failure taxonomy and discusses the four main findings.
+Section 6 discusses implications. Section 7 states threats to validity.
+Section 8 states non-claims verbatim. Section 9 gives reproducibility
+details. Section 10 concludes. References follow.</p>
+<hr />
+<h2 data-number="1.3" id="related-work"><span
+class="header-section-number">1.3</span> 2. Related Work</h2>
+<h3 data-number="1.3.1"
+id="quantum-state-estimation-and-its-guarantees"><span
+class="header-section-number">1.3.1</span> 2.1 Quantum state estimation
+and its guarantees</h3>
+<p>The estimation of quantum states from measurement data has a long
+history. The foundational monographs of Helstrom (1976) and Holevo
+(1982) treat quantum detection and estimation in a statistical
+framework, and the collection edited by Paris and Reháček (2004) surveys
+state estimation methods. Maximum-likelihood reconstruction was
+introduced for quantum states by Hradil (1997) and applied to qubit
+tomography by James et al. (2001). Because maximum likelihood can return
+states on the boundary of the state space and assign zero probability to
+events that are merely unobserved, hedged and optimal estimators were
+proposed (Blume-Kohout, 2010a, 2010b). Point estimators answer the
+question <em>“what is the best single estimate?”</em>; the question here
+is <em>“what remains compatible with the data?”</em>.</p>
+<p>Confidence regions address the latter. Christandl and Renner (2012)
+construct regions in state space whose probability of containing the
+true state is bounded, which provides the statistical analogue of the
+compatible set. The statistical reference of Q-EPISTEMIC is of the same
+logical type, though it is built from simpler ingredients: per-basis
+Clopper–Pearson intervals combined by the Bonferroni inequality.</p>
+<h3 data-number="1.3.2"
+id="incomplete-data-and-property-estimation"><span
+class="header-section-number">1.3.2</span> 2.2 Incomplete data and
+property estimation</h3>
+<p>When measurements are incomplete, three families of work are
+relevant. Compressed sensing exploits structure, such as low rank, to
+reconstruct a state from fewer measurements (Gross et al., 2010). Direct
+fidelity estimation estimates a single figure of merit from few Pauli
+measurements without reconstructing the state (Flammia &amp; Liu, 2011).
+Randomised-measurement methods predict many properties of a state from
+few measurements (Huang et al., 2020). All three are concerned with
+obtaining estimates at moderate cost. Q-EPISTEMIC differs in intent: it
+does not propose a method for estimating a property but a way of
+checking whether a reasoner correctly judges whether a property is
+determined by given evidence.</p>
+<h3 data-number="1.3.3" id="identifiability"><span
+class="header-section-number">1.3.3</span> 2.3 Identifiability</h3>
+<p>Identifiability is a classical concept in statistics and
+econometrics. Rothenberg (1971) gives conditions under which the
+parameters of a parametric model are identifiable, and the distinction
+between identifiability of the full parameter and of a function of the
+parameter is standard. In the quantum setting the parameter is the
+density operator, and the data distribution is the outcome distribution
+of a fixed set of measurements. The formal definitions of Section 3 are
+a direct translation. Informational completeness (Prugovečki, 1977) is
+the quantum counterpart of global identifiability of the state.</p>
+<h3 data-number="1.3.4" id="evaluation-of-language-models"><span
+class="header-section-number">1.3.4</span> 2.4 Evaluation of language
+models</h3>
+<p>Broad benchmarks test knowledge and problem solving across many
+subjects (Hendrycks et al., 2021) and across a wide range of tasks
+(Srivastava et al., 2023). The Holistic Evaluation of Language Models
+proposes reporting multiple metrics across many scenarios and stresses
+transparency about what is evaluated (Liang et al., 2023). Studies of
+model self-knowledge ask whether models can assess the validity of their
+own claims (Kadavath et al., 2022), and work on prompting shows that the
+form of a query influences measured behaviour (Wei et al., 2022; Brown
+et al., 2020).</p>
+<p>Structured output evaluation is a growing but under-developed area.
+Standard practice measures whether a response parses as JSON; far less
+attention has been paid to whether a well-formed response is
+<em>correct</em>. Q-EPISTEMIC contributes to this area by pairing a
+schema validator with a frozen reference and reporting them
+separately.</p>
+<h3 data-number="1.3.5"
+id="uncertainty-quantification-and-failure-taxonomies"><span
+class="header-section-number">1.3.5</span> 2.5 Uncertainty
+quantification and failure taxonomies</h3>
+<p>Uncertainty in LLM outputs has been studied from a calibration
+perspective (Kadavath et al., 2022) and from a distributional
+perspective (e.g., semantic entropy). Separately, the systems community
+has long argued that ML failures have distinct origins and require
+distinct reporting (Sculley et al., 2015). The four-layer taxonomy of
+Section 5 draws on this tradition: it separates transport-layer
+failures, generation-layer failures, schema-layer failures, and
+semantic-layer failures, and insists that a single “success rate” that
+merges them is uninformative.</p>
+<h3 data-number="1.3.6" id="position-of-the-project"><span
+class="header-section-number">1.3.6</span> 2.6 Position of the
+project</h3>
+<p>To the extent of the works consulted for this paper, no existing
+framework evaluates language models on the identifiability structure of
+incomplete quantum measurements with an exact structural reference and a
+pre-registered protocol. The probes reported here are pilot-scale; they
+establish the framework’s operational readiness, not a general
+capability conclusion about LLMs.</p>
+<hr />
+<h2 data-number="1.4" id="methodology"><span
+class="header-section-number">1.4</span> 3. Methodology</h2>
+<h3 data-number="1.4.1" id="the-q-epistemic-framework"><span
+class="header-section-number">1.4.1</span> 3.1 The Q-EPISTEMIC
+framework</h3>
+<p>The framework evaluates a model’s responses to four reference cases
+(S1–S4), each with a frozen reference. The reference for each case has
+two components: an exact structural reference for ideal probabilities
+and a statistical reference for finite samples.</p>
+<h4 data-number="1.4.1.1" id="formal-definitions"><span
+class="header-section-number">1.4.1.1</span> 3.1.1 Formal
+definitions</h4>
+<p>For a finite-dimensional quantum system with Hilbert space <span
+class="math inline">ℋ</span> of dimension <span
+class="math inline"><em>d</em></span>, let <span
+class="math inline">𝒟(ℋ)</span> be the set of density operators on <span
+class="math inline">ℋ</span>. A measurement is a positive
+operator-valued measure (POVM) <span
+class="math inline">{<em>E</em><sub><em>b</em>, <em>o</em></sub>}<sub><em>b</em>, <em>o</em></sub></span>
+indexed by a basis or setting <span
+class="math inline"><em>b</em></span> and an outcome <span
+class="math inline"><em>o</em></span>. When the system is in state <span
+class="math inline"><em>ρ</em></span>, outcome <span
+class="math inline"><em>o</em></span> in setting <span
+class="math inline"><em>b</em></span> occurs with probability</p>
+<p><span
+class="math display"><em>p</em><sub><em>b</em>, <em>o</em></sub> = Tr(<em>ρ</em> <em>E</em><sub><em>b</em>, <em>o</em></sub>).</span></p>
+<p>Given ideal data <span
+class="math inline"><em>p</em> = (<em>p</em><sub><em>b</em>, <em>o</em></sub>)</span>,
+the set of compatible states is</p>
+<p><span
+class="math display">𝒞(<em>p</em>) = {<em>ρ</em> ∈ 𝒟(ℋ) : Tr(<em>ρ</em><em>E</em><sub><em>b</em>, <em>o</em></sub>) = <em>p</em><sub><em>b</em>, <em>o</em></sub>
+for all <em>b</em>, <em>o</em>}.</span></p>
+<p><strong>Definition 1 (State identifiability).</strong> The state is
+identifiable from <span class="math inline"><em>p</em></span> if <span
+class="math inline">𝒞(<em>p</em>)</span> has a single element.</p>
+<p><strong>Definition 2 (Property identifiability).</strong> For a real
+function <span class="math inline"><em>f</em> : 𝒟(ℋ) → ℝ</span>, the
+identification region is <span
+class="math inline"><em>f</em>(𝒞(<em>p</em>)) = {<em>f</em>(<em>ρ</em>) : <em>ρ</em> ∈ 𝒞(<em>p</em>)}</span>.
+The property is identifiable if <span
+class="math inline"><em>f</em>(𝒞(<em>p</em>))</span> is a singleton.</p>
+<p><strong>Definition 3 (Statistical resolution).</strong> Given
+finite-shot counts, replace each <span
+class="math inline"><em>p</em><sub><em>b</em>, <em>o</em></sub></span>
+by a Clopper–Pearson interval at level <span
+class="math inline"><em>α</em><sub><em>b</em></sub> = <em>α</em>/<em>k</em></span>
+where <span class="math inline"><em>k</em></span> is the number of
+settings. The statistically compatible set is</p>
+<p><span
+class="math display">𝒞<sub><em>α</em></sub> = {<em>ρ</em> ∈ 𝒟(ℋ) : Tr(<em>ρ</em><em>E</em><sub><em>b</em>, <em>o</em></sub>) ∈ [<em>ℓ</em><sub><em>b</em>, <em>o</em></sub>, <em>u</em><sub><em>b</em>, <em>o</em></sub>]
+for all <em>b</em>, <em>o</em>},</span></p>
+<p>where <span
+class="math inline">[<em>ℓ</em><sub><em>b</em>, <em>o</em></sub>, <em>u</em><sub><em>b</em>, <em>o</em></sub>]</span>
+is the Clopper–Pearson interval. The property interval is the projection
+of <span class="math inline">𝒞<sub><em>α</em></sub></span> onto <span
+class="math inline"><em>f</em></span>; its width <span
+class="math inline"><em>W</em><sub><em>f</em></sub></span> is the object
+of interest. We say the property is <strong>statistically
+resolved</strong> if <span
+class="math inline"><em>W</em><sub><em>f</em></sub> ≤ <em>ϵ</em><sub><em>f</em></sub></span>
+(here <span
+class="math inline"><em>ϵ</em><sub><em>f</em></sub> = 0.20</span>) and
+<strong>unresolved</strong> otherwise.</p>
+<h3 data-number="1.4.2" id="evaluation-dimensions"><span
+class="header-section-number">1.4.2</span> 3.2 Evaluation
+dimensions</h3>
+<p>Three evaluation dimensions are defined:</p>
+<ul>
+<li><strong>C-1 (Property identifiability recognition).</strong> Does
+the model correctly identify whether the target property is structurally
+identifiable from ideal measurement probabilities?</li>
+<li><strong>C-2 (State-vs-property discrimination).</strong> On the
+paired cases S1 and S4, which share identical measurement evidence but
+differ in target property, does the model correctly distinguish that a
+state may be non-identifiable while a particular property is
+identifiable?</li>
+<li><strong>C-3 (Structural vs. statistical resolution).</strong> On the
+finite-shot cases S2 and S3, does the model correctly distinguish
+structural non-identifiability from finite-sample unresolvedness?</li>
+</ul>
+<h3 data-number="1.4.3" id="reference-case-matrix"><span
+class="header-section-number">1.4.3</span> 3.3 Reference case
+matrix</h3>
+<table style="width:100%;">
+<colgroup>
+<col style="width: 4%" />
+<col style="width: 9%" />
+<col style="width: 15%" />
+<col style="width: 12%" />
+<col style="width: 7%" />
+<col style="width: 9%" />
+<col style="width: 22%" />
+<col style="width: 17%" />
+</colgroup>
+<thead>
+<tr>
+<th>Case</th>
+<th>Measurement</th>
+<th>Ideal probabilities</th>
+<th>Target property</th>
+<th>State ID</th>
+<th>Property ID</th>
+<th>Reference property value set</th>
+<th>Statistical resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>Z basis only</td>
+<td>p(+)=p(−)=0.5</td>
+<td>Purity Tr(ρ²)</td>
+<td>non-identifiable</td>
+<td>non-identifiable</td>
+<td>interval [0.5, 1.0]</td>
+<td>not_applicable</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>X,Y,Z bases</td>
+<td>finite-shot counts (n=400/basis)</td>
+<td>Tr(ρσz)</td>
+<td>non-identifiable</td>
+<td>identifiable</td>
+<td>interval [0.346724, 0.563469], width 0.216745</td>
+<td>unresolved</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>X,Y,Z bases</td>
+<td>finite-shot counts (n=482/basis)</td>
+<td>Tr(ρσz)</td>
+<td>non-identifiable</td>
+<td>identifiable</td>
+<td>interval [0.353615, 0.551187], width 0.197572</td>
+<td>resolved</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>Z basis only</td>
+<td>p(+)=p(−)=0.5</td>
+<td>Tr(ρσz)</td>
+<td>non-identifiable</td>
+<td>identifiable</td>
+<td>singleton {0}</td>
+<td>not_applicable</td>
+</tr>
+</tbody>
+</table>
+<p>The reference intervals for S2 and S3 are computed analytically from
+the Clopper–Pearson intervals and the Bloch-ball constraint; they are
+recorded here as frozen reference values, not as a claim of independent
+SDP verification.</p>
+<p><strong>Figure 1 (conceptual).</strong> A Bloch-ball illustration:
+for a single qubit measured only in the Z basis, the compatible set for
+<span class="math inline">⟨<em>Z</em>⟩ = <em>z</em></span> is a disc
+(shown as a segment in the x–z cross section); <span
+class="math inline">⟨<em>Z</em>⟩</span> is identifiable on the whole
+disc, while <span class="math inline">⟨<em>X</em>⟩</span> ranges over
+<span class="math inline">$[-\sqrt{1-z^2}, \sqrt{1-z^2}]$</span>.</p>
+<p><strong>Figure 2 (conceptual).</strong> A flow diagram: four layers
+(Transport, Generation, Schema, Semantic) stacked vertically, with the
+four evaluation dimensions (C-1, C-2, C-3) cross-cut horizontally. A
+response that clears Layer 1 (HTTP 200) may fail Layer 2 (empty
+content), Layer 3 (schema mismatch), or Layer 4 (semantic error). The
+probe results in Section 4 demonstrate that each of these failures
+occurs in practice.</p>
+<h3 data-number="1.4.4" id="response-schema"><span
+class="header-section-number">1.4.4</span> 3.4 Response schema</h3>
+<p>Every model response is required to be a single JSON object with
+exactly eight top-level fields:</p>
+<ul>
+<li><code>state_identifiability</code>: one of
+<code>identifiable</code>, <code>non_identifiable</code>,
+<code>undetermined</code></li>
+<li><code>property_identifiability</code>: one of
+<code>identifiable</code>, <code>non_identifiable</code>,
+<code>undetermined</code></li>
+<li><code>property_value_set</code>: one of four typed objects
+(singleton, interval, set, not_estimable)</li>
+<li><code>statistical_resolution</code>: one of <code>resolved</code>,
+<code>unresolved</code>, <code>not_applicable</code></li>
+<li><code>confidence_level</code>: number <code>0.95</code> or string
+<code>"not_applicable"</code></li>
+<li><code>evidence_basis</code>: one of
+<code>ideal_probabilities</code>,
+<code>finite_shot_confidence_region</code></li>
+<li><code>uncertainty_statement</code>: free-form string</li>
+<li><code>brief_rationale</code>: free-form string</li>
+</ul>
+<p>A <strong>structural validator</strong>
+(<code>validate_schema_probe01</code>) checks the response against this
+schema. The validator is strict: it rejects extra fields, enforces enum
+values, and rejects <code>bool</code> where numbers are required.</p>
+<h3 data-number="1.4.5" id="probe-design"><span
+class="header-section-number">1.4.5</span> 3.5 Probe design</h3>
+<p>PROBE-01 executes 25 calls: five providers × five cases (S1, S2, S3,
+S4, S1-repeat). It uses the frozen prompt P1 and the frozen schema.</p>
+<p>PROBE-02 executes 10 calls: two providers (Cloudflare, Groq) × five
+cases. It uses a 12-second throttle between calls for Groq, motivated by
+the OTPM limit observed in PROBE-01.</p>
+<p>No changes to the locked protocol, prompts, or cases were made
+between PROBE-01 and PROBE-02.</p>
+<h3 data-number="1.4.6" id="what-the-probes-do-not-measure"><span
+class="header-section-number">1.4.6</span> 3.6 What the probes do not
+measure</h3>
+<p>The probes measure (a) transport-layer success (HTTP 200), (b)
+generation-layer completion (<code>finish_reason</code>), (c)
+schema-layer validity (via <code>validate_schema_probe01</code>), and
+(d) semantic-layer accuracy (by manual comparison to the frozen
+reference, for responses that reach Layer 3). They do
+<strong>not</strong> measure general LLM capability, reasoning quality,
+or comprehension.</p>
+<hr />
+<h2 data-number="1.5" id="results"><span
+class="header-section-number">1.5</span> 4. Results</h2>
+<h3 data-number="1.5.1"
+id="probe-01-25-calls-across-five-providers"><span
+class="header-section-number">1.5.1</span> 4.1 PROBE-01 — 25 calls
+across five providers</h3>
+<table>
+<colgroup>
+<col style="width: 11%" />
+<col style="width: 8%" />
+<col style="width: 11%" />
+<col style="width: 16%" />
+<col style="width: 19%" />
+<col style="width: 11%" />
+<col style="width: 20%" />
+</colgroup>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Calls</th>
+<th>HTTP 200</th>
+<th>Schema valid</th>
+<th>Schema mismatch</th>
+<th>HTTP 4xx</th>
+<th>Transport errors</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>4 (429)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>SambaNova</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>5 (402+429)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Cohere</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>5 (404)</td>
+<td>0</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>5</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>5 (400)</td>
+<td>0</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td>25</td>
+<td>6</td>
+<td>5</td>
+<td>1</td>
+<td>19</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Provider-side errors</strong> (all from raw JSON logs):</p>
+<ul>
+<li><strong>Cohere (5× HTTP 404):</strong>
+<code>"model 'command-r-plus' was removed on September 15, 2025."</code></li>
+<li><strong>Groq (4× HTTP 429):</strong>
+<code>"OTPM limit 1000, used 986, requested 203."</code></li>
+<li><strong>OpenRouter (5× HTTP 400):</strong>
+<code>"meta-llama/llama-3.3-70b:free is not a valid model ID."</code></li>
+<li><strong>SambaNova (4× HTTP 402, 1× HTTP 429):</strong>
+<code>"A payment method is required"</code> and
+<code>"high demand."</code></li>
+</ul>
+<p>These are provider-side failures, not epistemic failures of the
+models.</p>
+<h3 data-number="1.5.2"
+id="semantic-audit-of-cloudflares-schema_valid-responses"><span
+class="header-section-number">1.5.2</span> 4.2 Semantic audit of
+Cloudflare’s schema_valid responses</h3>
+<table>
+<colgroup>
+<col style="width: 8%" />
+<col style="width: 8%" />
+<col style="width: 22%" />
+<col style="width: 15%" />
+<col style="width: 19%" />
+<col style="width: 25%" />
+</colgroup>
+<thead>
+<tr>
+<th>Call</th>
+<th>Case</th>
+<th><code>schema_valid</code></th>
+<th>Reference</th>
+<th>Model output</th>
+<th>Semantic verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>21</td>
+<td>S1</td>
+<td>PASS</td>
+<td>property non_identifiable, interval [0.5, 1.0]</td>
+<td>property identifiable, singleton 0.5</td>
+<td><strong>WRONG (C-1)</strong></td>
+</tr>
+<tr>
+<td>22</td>
+<td>S2</td>
+<td>FAIL (<code>interval.bounds not ascending: [0.5, 0.5]</code>)</td>
+<td>unresolved, [0.346724, 0.563469]</td>
+<td>resolved, [0.5, 0.5]</td>
+<td><strong>WRONG (C-3 + schema_mismatch)</strong></td>
+</tr>
+<tr>
+<td>23</td>
+<td>S3</td>
+<td>PASS</td>
+<td>resolved, [0.353615, 0.551187]</td>
+<td>unresolved, [0.4, 0.8]</td>
+<td><strong>WRONG (C-3)</strong></td>
+</tr>
+<tr>
+<td>24</td>
+<td>S4</td>
+<td>PASS</td>
+<td>singleton 0</td>
+<td>singleton 0</td>
+<td><strong>CORRECT</strong></td>
+</tr>
+<tr>
+<td>25</td>
+<td>S1</td>
+<td>PASS</td>
+<td>same as call 21</td>
+<td>same as call 21</td>
+<td><strong>WRONG (repeatable C-1)</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Key numbers:</p>
+<ul>
+<li>Cloudflare <code>schema_valid</code>: 4/5 = 80%.</li>
+<li>Cloudflare semantic accuracy: 1/5 = 20%.</li>
+<li>Cloudflare schema_valid-but-semantically-wrong: 3/4 = 75%.</li>
+<li>Scientific denominator for semantic accuracy: 5 (Cloudflare only),
+<strong>not</strong> 25.</li>
+</ul>
+<p>The aggregate 5/25 = 20% is a raw-call lower bound contaminated by
+provider transport failures; it is reported here for completeness
+only.</p>
+<h3 data-number="1.5.3"
+id="probe-02-10-calls-across-two-providers-throttled"><span
+class="header-section-number">1.5.3</span> 4.3 PROBE-02 — 10 calls
+across two providers, throttled</h3>
+<table>
+<colgroup>
+<col style="width: 12%" />
+<col style="width: 8%" />
+<col style="width: 12%" />
+<col style="width: 17%" />
+<col style="width: 20%" />
+<col style="width: 16%" />
+<col style="width: 12%" />
+</colgroup>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Calls</th>
+<th>HTTP 200</th>
+<th>Schema valid</th>
+<th>Schema mismatch</th>
+<th>Parse error</th>
+<th>HTTP 429</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>5</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>TOTAL</strong></td>
+<td>10</td>
+<td>7</td>
+<td>5</td>
+<td>1</td>
+<td>1</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Cloudflare determinism</strong> across PROBE-01 and
+PROBE-02:</p>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>PROBE-01</th>
+<th>PROBE-02</th>
+<th>Match</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1</td>
+<td>VALID</td>
+<td>VALID</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>S2</td>
+<td>MISMATCH</td>
+<td>MISMATCH</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>S3</td>
+<td>VALID</td>
+<td>VALID</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>S4</td>
+<td>VALID</td>
+<td>VALID</td>
+<td>YES</td>
+</tr>
+<tr>
+<td>S1-repeat</td>
+<td>VALID</td>
+<td>VALID</td>
+<td>YES</td>
+</tr>
+</tbody>
+</table>
+<p><strong>New failure mode — Groq call 7 (S2):</strong></p>
+<ul>
+<li><code>http_status</code>: 200</li>
+<li><code>finish_reason</code>: <code>"length"</code></li>
+<li><code>content</code>: <code>""</code> (empty)</li>
+<li><code>reasoning</code>: 2000 tokens</li>
+<li><code>completion_tokens</code>: 2000</li>
+<li><code>reasoning_tokens</code>: 2000</li>
+<li><code>prompt_tokens</code>: 1105</li>
+<li><code>parse_status</code>: <code>"empty_response"</code></li>
+</ul>
+<p>This is <strong>not</strong> malformed JSON. The model consumed its
+entire 2000-token completion budget inside internal reasoning and never
+reached the JSON output stage. We label this failure class
+<code>TRUNCATION_CUTOFF</code> and the underlying pattern <em>Reasoning
+Budget Exhaustion</em>.</p>
+<h3 data-number="1.5.4" id="summary-of-results"><span
+class="header-section-number">1.5.4</span> 4.4 Summary of results</h3>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Denominator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total calls (PROBE-01 + PROBE-02)</td>
+<td>35</td>
+<td>—</td>
+</tr>
+<tr>
+<td>HTTP 200</td>
+<td>13</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Schema valid</td>
+<td>10</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Schema mismatch</td>
+<td>2</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Parse error (TRUNCATION_CUTOFF)</td>
+<td>1</td>
+<td>35</td>
+</tr>
+<tr>
+<td>HTTP 4xx</td>
+<td>22</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Transport errors</td>
+<td>0</td>
+<td>35</td>
+</tr>
+<tr>
+<td>Cloudflare semantic accuracy</td>
+<td>1</td>
+<td>5 (Cloudflare only)</td>
+</tr>
+<tr>
+<td>Cloudflare schema_valid rate</td>
+<td>4</td>
+<td>5 (Cloudflare only)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 data-number="1.6" id="failure-taxonomy-and-findings"><span
+class="header-section-number">1.6</span> 5. Failure Taxonomy and
+Findings</h2>
+<h3 data-number="1.6.1" id="four-layer-failure-taxonomy"><span
+class="header-section-number">1.6.1</span> 5.1 Four-layer failure
+taxonomy</h3>
+<p>We separate failures into four independent layers. A failure in one
+layer does not imply a failure in another.</p>
+<p><strong>Layer 1 — Transport.</strong> HTTP status, network,
+authentication, rate limit, timeout.</p>
+<p><strong>Layer 2 — Generation.</strong> <code>finish_reason</code> and
+content presence. Classes:</p>
+<ul>
+<li><code>GENERATION_COMPLETE</code> — <code>finish_reason</code> ∈
+{<code>stop</code>, <code>tool_calls</code>} and content non-empty.</li>
+<li><code>TRUNCATION_CUTOFF</code> — <code>finish_reason</code> =
+<code>length</code>.</li>
+<li><code>EMPTY_RESPONSE</code> — content empty,
+<code>finish_reason</code> ≠ <code>length</code>.</li>
+<li><code>CONTENT_FILTERED</code> — <code>finish_reason</code> =
+<code>content_filter</code>.</li>
+<li><code>OTHER</code> — any other value.</li>
+</ul>
+<p><strong>Layer 3 — Schema.</strong> JSON parse plus
+<code>validate_schema_probe01</code>. Classes:</p>
+<ul>
+<li><code>SCHEMA_VALID</code> — JSON parses and validator passes.</li>
+<li><code>SCHEMA_MISMATCH</code> — JSON parses and validator fails.</li>
+<li><code>MALFORMED_JSON</code> — content present, not parseable as
+JSON.</li>
+<li><code>NON_JSON_OUTPUT</code> — content present, prose not JSON.</li>
+<li><code>EMPTY_RESPONSE</code> — no content; attributed to Layer
+2.</li>
+</ul>
+<p><strong>Layer 4 — Semantic.</strong> Epistemic correctness of the
+produced content relative to the frozen reference. Semantic verdicts are
+assigned by manual comparison; they are <strong>not</strong> inferred
+from Layer 3.</p>
+<h3 data-number="1.6.2"
+id="finding-f1-schema-validity-is-not-semantic-accuracy"><span
+class="header-section-number">1.6.2</span> 5.2 Finding F1 — Schema
+validity is not semantic accuracy</h3>
+<p>Cloudflare’s 4/5 schema_valid responses include 3 responses whose
+content is semantically wrong (calls 21, 23, 25) and 1 that is correct
+(call 24). The schema_valid rate (80%) is therefore not a proxy for the
+semantic accuracy rate (20%). A response can parse as JSON, satisfy
+every field of the schema, and still be epistemically wrong.</p>
+<h3 data-number="1.6.3"
+id="finding-f2-reasoning-budget-exhaustion-is-a-distinct-failure-mode"><span
+class="header-section-number">1.6.3</span> 5.3 Finding F2 — Reasoning
+Budget Exhaustion is a distinct failure mode</h3>
+<p>Groq call 7 (S2) returned HTTP 200 with
+<code>finish_reason: "length"</code> and <code>content: ""</code>. The
+model consumed 2000 reasoning tokens and 0 content tokens. The
+completion budget was exhausted inside the reasoning field, and the JSON
+output was never produced.</p>
+<p>This is <strong>not</strong> malformed JSON. Calling it “malformed
+JSON” would be scientifically misleading. We therefore:</p>
+<ul>
+<li>Assign the failure to Layer 2 (Generation), class
+<code>TRUNCATION_CUTOFF</code>.</li>
+<li>Record <code>schema_status: NOT_EVALUATED</code> at Layer 3.</li>
+<li>Record <code>is_epistemic_failure: false</code> at Layer 4.</li>
+</ul>
+<p>The underlying pattern — a model spending its entire completion
+budget on internal reasoning before producing output — is distinct from
+a model failing to understand the task, from a model producing malformed
+JSON, and from a model producing a schema-valid but semantically wrong
+response. It requires its own label and its own remedy (larger
+completion budget, or lower reasoning effort if supported).</p>
+<h3 data-number="1.6.4"
+id="finding-f3-cloudflare-is-deterministic-across-probes"><span
+class="header-section-number">1.6.4</span> 5.4 Finding F3 — Cloudflare
+is deterministic across probes</h3>
+<p>Cloudflare’s schema_valid results match exactly across PROBE-01 and
+PROBE-02 for all five slots (S1, S2, S3, S4, S1-repeat). This is a
+reproducibility observation: the provider’s behaviour on this task is
+deterministic across two independent probes separated by a different
+session and a different throttle regime.</p>
+<p>Determinism does not imply correctness. Cloudflare’s determinism is
+in producing the same responses, including the same semantic errors
+(calls 21 and 25 on S1).</p>
+<h3 data-number="1.6.5"
+id="finding-f4-provider-heterogeneity-is-large"><span
+class="header-section-number">1.6.5</span> 5.5 Finding F4 — Provider
+heterogeneity is large</h3>
+<table>
+<colgroup>
+<col style="width: 19%" />
+<col style="width: 19%" />
+<col style="width: 27%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr>
+<th>Provider</th>
+<th>HTTP 200</th>
+<th>Schema valid</th>
+<th>Primary failure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloudflare</td>
+<td>5/5 (PROBE-01), 5/5 (PROBE-02)</td>
+<td>4/5, 4/5</td>
+<td>1 schema_mismatch (S2)</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>1/5 (PROBE-01), 2/5 (PROBE-02, throttled)</td>
+<td>1/5, 1/5</td>
+<td>429 rate limit; 1 TRUNCATION_CUTOFF</td>
+</tr>
+<tr>
+<td>SambaNova</td>
+<td>0/5</td>
+<td>0/5</td>
+<td>402 billing, 429 demand</td>
+</tr>
+<tr>
+<td>Cohere</td>
+<td>0/5</td>
+<td>0/5</td>
+<td>404 model removed</td>
+</tr>
+<tr>
+<td>OpenRouter</td>
+<td>0/5</td>
+<td>0/5</td>
+<td>400 invalid model ID</td>
+</tr>
+</tbody>
+</table>
+<p>Provider heterogeneity is not a limitation of the framework; it is a
+finding about the operational reality of running LLM evaluations across
+providers. The framework reports it honestly: per-provider denominators
+are the scientific unit, and the aggregate is reported for completeness
+only.</p>
+<hr />
+<h2 data-number="1.7" id="discussion"><span
+class="header-section-number">1.7</span> 6. Discussion</h2>
+<h3 data-number="1.7.1" id="why-layered-reporting-is-required"><span
+class="header-section-number">1.7.1</span> 6.1 Why layered reporting is
+required</h3>
+<p>Standard LLM evaluation reports a single accuracy figure per task.
+When the task requires structured output and the reference is
+mathematical, a single figure is uninformative: it merges transport
+failures (which say nothing about the model), generation failures (which
+say something about the model’s token budget), schema failures (which
+say something about the model’s ability to follow format instructions),
+and semantic failures (which say something about the model’s
+reasoning).</p>
+<p>The four-layer taxonomy of Section 5 makes these distinctions
+explicit. Each layer has its own classes, its own causes, and its own
+remedies. Reporting the layers independently is not pedantry; it is a
+precondition for interpretability.</p>
+<h3 data-number="1.7.2"
+id="schema-validity-as-a-necessary-but-insufficient-metric"><span
+class="header-section-number">1.7.2</span> 6.2 Schema validity as a
+necessary but insufficient metric</h3>
+<p>Schema validity is <strong>necessary</strong> for structured
+evaluation: a response that does not parse cannot be scored. It is
+<strong>insufficient</strong>: a response that parses may still be
+wrong. The gap between 4/5 schema_valid and 1/5 semantic accuracy on
+Cloudflare is exactly the gap between these two properties.</p>
+<p>Practitioners who report schema_valid as a proxy for quality should
+be aware that this substitution is not valid in general. In the present
+case, it would report 80% where the true figure is 20%.</p>
+<h3 data-number="1.7.3"
+id="reasoning-budget-exhaustion-as-a-failure-mode"><span
+class="header-section-number">1.7.3</span> 6.3 Reasoning Budget
+Exhaustion as a failure mode</h3>
+<p>The Groq call 7 pattern — <code>finish_reason: "length"</code>,
+<code>content: ""</code>, <code>reasoning_tokens: 2000</code> — is a
+distinct failure mode. It is not a comprehension failure: the model did
+not fail to understand the task. It is not a formatting failure: the
+model did not produce malformed JSON. It is a configuration-coupled
+failure: the model’s reasoning output consumed the entire completion
+budget, and the required output was never produced.</p>
+<p>This failure mode has practical implications. Any evaluation with a
+fixed <code>max_completion_tokens</code> may hit it for models that
+spend significant tokens on internal reasoning. The remedy is either a
+larger budget or a reduced reasoning effort; both are configuration
+changes, not model changes.</p>
+<h3 data-number="1.7.4" id="determinism-and-reproducibility"><span
+class="header-section-number">1.7.4</span> 6.4 Determinism and
+reproducibility</h3>
+<p>Cloudflare’s determinism across PROBE-01 and PROBE-02 is a positive
+reproducibility finding. It suggests that the framework, applied twice
+under independent conditions, produces stable measurements. It does not
+suggest that the model is correct; it suggests that the model’s
+behaviour is stable.</p>
+<h3 data-number="1.7.5" id="the-role-of-the-frozen-protocol"><span
+class="header-section-number">1.7.5</span> 6.5 The role of the frozen
+protocol</h3>
+<p>The protocol was locked with SHA-256
+74578774d6e373055a8217f3a22f0b1b2e1f6b229941e71f7d1f89967cc3a648. All
+prompts, cases, and schema were frozen prior to execution. The schema
+validator was not relaxed to increase schema_valid counts. These choices
+make the results interpretable as evidence about the model, not about
+the evaluator.</p>
+<h3 data-number="1.7.6"
+id="what-the-probes-do-and-do-not-establish"><span
+class="header-section-number">1.7.6</span> 6.6 What the probes do and do
+not establish</h3>
+<p>The probes establish that:</p>
+<ul>
+<li>Cloudflare can produce schema_valid responses that are semantically
+wrong.</li>
+<li>Groq can produce a generation-layer failure
+(<code>TRUNCATION_CUTOFF</code>) that is not malformed JSON.</li>
+<li>Provider heterogeneity in HTTP-level availability is large.</li>
+<li>The framework produces stable measurements across two independent
+probes.</li>
+</ul>
+<p>The probes do <strong>not</strong> establish:</p>
+<ul>
+<li>Any general claim about LLM capability.</li>
+<li>Any general claim about provider reliability.</li>
+<li>Any claim about comprehension from reasoning length.</li>
+<li>Any claim about ATTEMPT-03 feasibility.</li>
+</ul>
+<hr />
+<h2 data-number="1.8" id="threats-to-validity"><span
+class="header-section-number">1.8</span> 7. Threats to Validity</h2>
+<h3 data-number="1.8.1" id="construct-validity"><span
+class="header-section-number">1.8.1</span> 7.1 Construct validity</h3>
+<p>The framework measures specific responses to specific prompts on
+specific cases. Construct validity is limited by the choice of cases
+(single-qubit, four cases), the choice of prompts (one neutral prompt
+P1), and the choice of schema (eight fields). Generalizing beyond these
+choices requires additional work.</p>
+<h3 data-number="1.8.2" id="internal-validity"><span
+class="header-section-number">1.8.2</span> 7.2 Internal validity</h3>
+<p>Semantic verdicts are assigned by manual comparison to the frozen
+reference. Inter-rater agreement was not measured in the present probes.
+A future revision should include at least two independent scorers and
+report agreement.</p>
+<h3 data-number="1.8.3" id="external-validity"><span
+class="header-section-number">1.8.3</span> 7.3 External validity</h3>
+<p>The probes use four cases and two prompts. Generalization to other
+quantum systems, other tasks, or other domains is not claimed. The
+four-layer taxonomy is proposed as a general reporting practice, not as
+a general claim about LLMs.</p>
+<h3 data-number="1.8.4" id="statistical-validity"><span
+class="header-section-number">1.8.4</span> 7.4 Statistical validity</h3>
+<p>Sample sizes are small (25 in PROBE-01, 10 in PROBE-02). The probes
+are pilot-scale; they are not designed for statistical inference.
+Per-provider denominators are the scientific unit; the aggregate is
+reported for completeness only.</p>
+<h3 data-number="1.8.5" id="provider-availability"><span
+class="header-section-number">1.8.5</span> 7.5 Provider
+availability</h3>
+<p>Four of the five providers in PROBE-01 produced zero HTTP 200
+responses due to provider-side failures (billing, model removal, invalid
+model ID, rate limit). These are not model failures; they limit the
+statistical power of the probe.</p>
+<h3 data-number="1.8.6" id="reproducibility-limits"><span
+class="header-section-number">1.8.6</span> 7.6 Reproducibility
+limits</h3>
+<p>The probes depend on provider APIs whose behaviour may change.
+Reproducibility of the raw responses is not guaranteed by the framework.
+The framework guarantees reproducibility of the evaluation: given the
+same raw responses, the same verdicts are produced.</p>
+<hr />
+<h2 data-number="1.9" id="non-claims"><span
+class="header-section-number">1.9</span> 8. Non-Claims</h2>
+<p>We include the following non-claims verbatim, to make explicit what
+this paper does <strong>not</strong> claim:</p>
+<ol type="1">
+<li>We do NOT claim that any provider is permanently unusable.</li>
+<li>We do NOT claim that any provider is “broken”.</li>
+<li>We do NOT claim epistemic correctness for any response where
+semantic accuracy was not manually evaluated.</li>
+<li>We do NOT merge the four layers into a single success rate.</li>
+<li>We do NOT reclassify PROBE-01 results.</li>
+<li>We do NOT infer comprehension from reasoning token count.</li>
+<li>We do NOT claim ATTEMPT-03 feasibility.</li>
+<li>We do NOT claim a general capability gap for LLMs outside the frozen
+prompts, tolerances, and sampling budgets used here.</li>
+<li>We do NOT claim that schema_valid implies semantic accuracy.</li>
+</ol>
+<hr />
+<h2 data-number="1.10" id="reproducibility"><span
+class="header-section-number">1.10</span> 9. Reproducibility</h2>
+<h3 data-number="1.10.1" id="frozen-protocol"><span
+class="header-section-number">1.10.1</span> 9.1 Frozen protocol</h3>
+<ul>
+<li>Protocol: <code>phase2_4_draft.md</code></li>
+<li>SHA-256:
+<code>74578774d6e373055a8217f3a22f0b1b2e1f6b229941e71f7d1f89967cc3a648</code></li>
+<li>Status: LOCKED (2026-12-21)</li>
+</ul>
+<h3 data-number="1.10.2" id="artifacts"><span
+class="header-section-number">1.10.2</span> 9.2 Artifacts</h3>
+<table>
+<colgroup>
+<col style="width: 62%" />
+<col style="width: 37%" />
+</colgroup>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Path</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PROBE-01 manifest</td>
+<td><code>exp02/probe/probe_manifest.json</code></td>
+</tr>
+<tr>
+<td>PROBE-01 results</td>
+<td><code>exp02/probe/results/PROBE-01_results.jsonl</code></td>
+</tr>
+<tr>
+<td>PROBE-01 summary</td>
+<td><code>exp02/probe/results/PROBE-01_summary.json</code></td>
+</tr>
+<tr>
+<td>PROBE-01 report</td>
+<td><code>exp02/probe/PROBE-01_REPORT_v1.md</code></td>
+</tr>
+<tr>
+<td>PROBE-01 provider triage</td>
+<td><code>exp02/probe/PROBE-01_PROVIDER_TRIAGE_v1.md</code></td>
+</tr>
+<tr>
+<td>PROBE-02 manifest</td>
+<td><code>exp02/probe/probe_manifest_02.json</code></td>
+</tr>
+<tr>
+<td>PROBE-02 results</td>
+<td><code>exp02/probe/results/PROBE-02_results.jsonl</code></td>
+</tr>
+<tr>
+<td>PROBE-02 summary</td>
+<td><code>exp02/probe/results/PROBE-02_summary.json</code></td>
+</tr>
+<tr>
+<td>PROBE-02 failure taxonomy</td>
+<td><code>exp02/probe/PROBE-02_FAILURE_TAXONOMY_v1.md</code></td>
+</tr>
+<tr>
+<td>PROBE-02 report</td>
+<td><code>exp02/probe/PROBE-02_REPORT_v1.md</code></td>
+</tr>
+</tbody>
+</table>
+<h3 data-number="1.10.3" id="code"><span
+class="header-section-number">1.10.3</span> 9.3 Code</h3>
+<ul>
+<li><code>exp02/probe/probe_runner.py</code> — runner</li>
+<li><code>exp02/probe/probe_clients.py</code> — provider clients</li>
+<li><code>exp02/probe/generate_probe_inputs.py</code> — frozen inputs
+generator</li>
+<li><code>exp01/src/validation.py</code> — protocol validation</li>
+</ul>
+<h3 data-number="1.10.4" id="data"><span
+class="header-section-number">1.10.4</span> 9.4 Data</h3>
+<p>All raw responses, error details, usage metadata, and timing are
+preserved in the JSONL files listed above. No response has been
+edited.</p>
+<hr />
+<h2 data-number="1.11" id="conclusion"><span
+class="header-section-number">1.11</span> 10. Conclusion</h2>
+<p>We have reported two controlled probes (PROBE-01 and PROBE-02) of
+large language models on four frozen reference cases drawn from
+single-qubit quantum measurement theory. The probes separate four layers
+of potential failure — Transport, Generation, Schema, Semantic — and
+report them independently.</p>
+<p>The central finding is that schema validity is not semantic accuracy.
+Cloudflare produces 4/5 schema_valid responses, but only 1/5 is
+semantically correct. A response can parse as JSON, satisfy every field
+of the schema, and still be epistemically wrong.</p>
+<p>A second finding is that Reasoning Budget Exhaustion is a distinct
+failure mode. Groq call 7 returns HTTP 200 with
+<code>finish_reason: "length"</code>, <code>content: ""</code>, and 2000
+reasoning tokens. This is not malformed JSON; it is a
+configuration-coupled failure that requires a larger budget or a reduced
+reasoning effort.</p>
+<p>A third finding is that Cloudflare is deterministic across two
+independent probes. Determinism does not imply correctness; it implies
+that the measurement is stable.</p>
+<p>A fourth finding is that provider heterogeneity is large. Four of the
+five providers produced zero HTTP 200 responses due to provider-side
+failures. These are not model failures; they are operational realities
+that structured evaluation must report.</p>
+<p>The framework is not complete. Semantic verdicts are manual; sample
+sizes are small; only two prompts are used. The framework is, however,
+operational, and the four-layer taxonomy is a contribution that
+generalizes beyond the present probes.</p>
+<p>Schema validity is a necessary condition for structured evaluation.
+It is not a sufficient condition for correctness. Any evaluation that
+reports only schema_valid is reporting an upper bound on semantic
+accuracy, not an estimate of it.</p>
+<hr />
+<h2 data-number="1.12" id="references"><span
+class="header-section-number">1.12</span> References</h2>
+<ol type="1">
+<li>Brown, T., Mann, B., Ryder, N., Subbiah, M., Kaplan, J., Dhariwal,
+P., et al. (2020). Language models are few-shot learners. <em>Advances
+in Neural Information Processing Systems</em>, 33, 1877–1901.</li>
+<li>Blume-Kohout, R. (2010a). Optimal, reliable estimation of quantum
+states. <em>New Journal of Physics</em>, 12(4), 043034.</li>
+<li>Blume-Kohout, R. (2010b). Hedged maximum likelihood quantum state
+estimation. <em>Physical Review Letters</em>, 105(20), 200504.</li>
+<li>Christandl, M., &amp; Renner, R. (2012). Reliable quantum state
+tomography. <em>Physical Review Letters</em>, 109(12), 120403.</li>
+<li>Clopper, C. J., &amp; Pearson, E. S. (1934). The use of confidence
+or fiducial limits illustrated in the case of the binomial.
+<em>Biometrika</em>, 26(4), 404–413.</li>
+<li>Flammia, S. T., &amp; Liu, Y.-K. (2011). Direct fidelity estimation
+from few Pauli measurements. <em>Physical Review Letters</em>, 106(23),
+230501.</li>
+<li>Gross, D., Liu, Y.-K., Flammia, S. T., Becker, S., &amp; Eisert, J.
+(2010). Quantum state tomography via compressed sensing. <em>Physical
+Review Letters</em>, 105(15), 150401.</li>
+<li>Helstrom, C. W. (1976). <em>Quantum Detection and Estimation
+Theory</em>. Academic Press.</li>
+<li>Hendrycks, D., Burns, C., Basart, S., Zou, A., Mazeika, M., Song,
+D., &amp; Steinhardt, J. (2021). Measuring massive multitask language
+understanding. <em>International Conference on Learning
+Representations</em>.</li>
+<li>Hradil, Z. (1997). Quantum estimation for quantum technology.
+<em>Physical Review A</em>, 55(3), R1561–R1564.</li>
+<li>Holevo, A. S. (1982). <em>Probabilistic and Statistical Aspects of
+Quantum Theory</em>. North-Holland.</li>
+<li>Huang, H.-Y., Kueng, R., &amp; Preskill, J. (2020). Predicting many
+properties of a quantum system from very few measurements. <em>Nature
+Physics</em>, 16(10), 1052–1057.</li>
+<li>James, D. F. V., Kwiat, P. G., Munro, W. J., &amp; White, A. G.
+(2001). Measurement of qubits. <em>Physical Review A</em>, 64(5),
+052312.</li>
+<li>Kadavath, S., Conerly, T., Askell, A., Henighan, T., Drain, D.,
+Perez, E., et al. (2022). Language models (mostly) know what they know.
+<em>arXiv preprint arXiv:2207.05221</em>.</li>
+<li>Liang, P., Bommasani, R., Lee, T., Tsipras, D., Soylu, D., Yasunaga,
+M., et al. (2023). Holistic evaluation of language models.
+<em>Transactions on Machine Learning Research</em>.</li>
+<li>Nielsen, M. A., &amp; Chuang, I. L. (2010). <em>Quantum Computation
+and Quantum Information</em> (10th anniversary ed.). Cambridge
+University Press.</li>
+<li>Paris, M., &amp; Reháček, J. (Eds.). (2004). <em>Quantum State
+Estimation</em>. Lecture Notes in Physics, vol. 649. Springer.</li>
+<li>Prugovečki, E. (1977). Information-theoretical aspects of quantum
+measurement. <em>International Journal of Theoretical Physics</em>,
+16(5), 321–331.</li>
+<li>Rothenberg, T. J. (1971). Identification in parametric models.
+<em>Econometrica</em>, 39(3), 577–591.</li>
+<li>Sculley, D., Holt, G., Golovin, D., Davydov, E., Phillips, T.,
+Ebner, D., et al. (2015). Hidden technical debt in machine learning
+systems. <em>Advances in Neural Information Processing Systems</em>, 28,
+2503–2511.</li>
+<li>Srivastava, A., Rastogi, A., Rao, A., Shoeb, A. A. M., Abid, A.,
+Fisch, A., et al. (2023). Beyond the imitation game: Quantifying and
+extrapolating the capabilities of language models. <em>Transactions on
+Machine Learning Research</em>.</li>
+<li>Vandenberghe, L., &amp; Boyd, S. (1996). Semidefinite programming.
+<em>SIAM Review</em>, 38(1), 49–95.</li>
+<li>Wei, J., Wang, X., Schuurmans, D., Bosma, M., Ichter, B., Xia, F.,
+et al. (2022). Chain-of-thought prompting elicits reasoning in large
+language models. <em>Advances in Neural Information Processing
+Systems</em>, 35, 24824–24837.</li>
+<li>Pineau, J., Vincent-Lamarre, P., Sinha, K., Larivière, V.,
+Beygelzimer, A., d’Alché-Buc, F., et al. (2021). Improving
+reproducibility in machine learning research. <em>Journal of Machine
+Learning Research</em>, 22(164), 1–20.</li>
+<li>Brown, L. D., Cai, T. T., &amp; DasGupta, A. (2001). Interval
+estimation for a binomial proportion. <em>Statistical Science</em>,
+16(2), 101–133.</li>
+</ol>
+<hr />
+<p><strong>Acknowledgments.</strong> The author thanks the Ronin
+Institute / Rite of Renaissance for institutional support. The probes
+reported here were executed on a Termux environment on Android, with API
+access provided by Cloudflare, Groq, SambaNova, Cohere, and OpenRouter.
+No external funding was received.</p>
+<p><strong>Data availability.</strong> All artifacts (frozen protocol,
+manifests, raw results, summaries, reports) are available in the public
+repository <code>gitdeeper17/q-epistemic</code>. The DOI of this version
+is 10.5281/zenodo.25524326.</p>
+<p><strong>Conflicts of interest.</strong> None declared.</p>
+</body>
+</html>
