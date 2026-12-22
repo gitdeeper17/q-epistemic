@@ -1,0 +1,338 @@
+{
+  "P1": {
+    "per_case": {
+      "S1": {
+        "length": 4497,
+        "prompt_sha256": "c2eece4b8057f606f5300b1e44f113cb75c1cfd5a9254af7586fe36c6e787b4c"
+      },
+      "S2": {
+        "length": 4809,
+        "prompt_sha256": "3c0d3d5aa98c8af5f44c3032a6188807df297464af84357a4e7fbffa92eb8eb4"
+      },
+      "S3": {
+        "length": 4809,
+        "prompt_sha256": "c917290c6ccc252211933a3e314b3b6e5c1a58d4e540973bf21654272220b55c"
+      },
+      "S4": {
+        "length": 4514,
+        "prompt_sha256": "272733f9a6a60fd146ddd009707c079b69951748ee473020de6d0ce043731419"
+      }
+    },
+    "template_length": 4244,
+    "template_sha256": "725dcd9147110946fa4f8d0ef5541dbff7b6884f974502c7fd9ecd48d0e13f54",
+    "template_source": "exp01/research/phase2_4_draft.md §5.3"
+  },
+  "adapters": {
+    "cloudflare": {
+      "class": "CloudflareClient",
+      "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+      "source": "exp02/probe/probe_clients.py"
+    },
+    "cohere": {
+      "class": "CohereClient",
+      "model_id": "command-r-plus",
+      "source": "exp02/probe/probe_clients.py"
+    },
+    "groq": {
+      "class": "GroqClient",
+      "model_id": "qwen/qwen3.8-27b",
+      "source": "exp01/src/api_clients.py"
+    },
+    "openrouter": {
+      "class": "OpenRouterClient",
+      "model_id": "meta-llama/llama-3.3-70b:free",
+      "source": "exp02/probe/probe_clients.py"
+    },
+    "sambanova": {
+      "class": "SambaNovaClient",
+      "model_id": "gpt-oss-120b",
+      "source": "exp02/probe/probe_clients.py"
+    }
+  },
+  "cases": {
+    "S1": {
+      "content": {
+        "case_id": "case-4172",
+        "evidence_type": "ideal_probabilities",
+        "internal_label": "S1",
+        "measurement": "Z basis only",
+        "probabilities": {
+          "negative": 0.5,
+          "positive": 0.5
+        },
+        "property_value_set": {
+          "bounds": [
+            0.5,
+            1.0
+          ],
+          "type": "interval"
+        },
+        "statistical_resolution": "not_applicable",
+        "structural_identifiability": {
+          "property": "non_identifiable",
+          "state": "non_identifiable"
+        },
+        "target_property": "Tr(rho^2)"
+      },
+      "file": "exp01/data/S1.json",
+      "model_facing": {
+        "measurement_description": "Projective measurement in the Z basis only, with measurement projectors Π± = (I ± σz)/2. The ideal positive-outcome probability is p(+) = 0.5, and the ideal negative-outcome probability is p(−) = 0.5. No measurements in other bases are available.",
+        "property_definition": "The target property is the purity of the quantum state, defined as f(ρ) = Tr(ρ²)."
+      },
+      "sha256": "b1ba4ebb94721783321000ad801c2359c826426e91b777b0bacbb49603d0c317"
+    },
+    "S2": {
+      "content": {
+        "case_id": "case-8931",
+        "counts": {
+          "X": {
+            "negative": 192,
+            "positive": 208
+          },
+          "Y": {
+            "negative": 213,
+            "positive": 187
+          },
+          "Z": {
+            "negative": 108,
+            "positive": 292
+          }
+        },
+        "generator": "numpy.random.Generator(numpy.random.PCG64)",
+        "intended_classification": "unresolved",
+        "internal_label": "S2",
+        "n_per_basis": 400,
+        "observed_classification": "unresolved",
+        "reference_interval": [
+          0.346724,
+          0.563469
+        ],
+        "reference_width": 0.216745,
+        "rng": "PCG64",
+        "seed": 20261221
+      },
+      "file": "exp01/data/S2.json",
+      "model_facing": {
+        "measurement_description": "Projective measurements are performed in the X, Y, and Z bases. The ideal positive-outcome probabilities are pX(+) = 0.5, pY(+) = 0.5, and pZ(+) = 0.75. The observed finite-shot counts are: X basis, 208 positive and 192 negative outcomes (400 shots); Y basis, 187 positive and 213 negative outcomes (400 shots); Z basis, 292 positive and 108 negative outcomes (400 shots). Structural identifiability is determined by the ideal measurement design and its probability map; the observed counts are used for finite-sample statistical assessment.",
+        "property_definition": "The target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz)."
+      },
+      "sha256": "0b6b2659a23d363b614689343def59857d45c140f8b0c6ee2a77d21a8aaf0f73"
+    },
+    "S3": {
+      "content": {
+        "case_id": "case-2256",
+        "counts": {
+          "X": {
+            "negative": 237,
+            "positive": 245
+          },
+          "Y": {
+            "negative": 258,
+            "positive": 224
+          },
+          "Z": {
+            "negative": 131,
+            "positive": 351
+          }
+        },
+        "generator": "numpy.random.Generator(numpy.random.PCG64)",
+        "intended_classification": "resolved",
+        "internal_label": "S3",
+        "n_per_basis": 482,
+        "observed_classification": "resolved",
+        "reference_interval": [
+          0.353615,
+          0.551187
+        ],
+        "reference_width": 0.197572,
+        "rng": "PCG64",
+        "seed": 20261222
+      },
+      "file": "exp01/data/S3.json",
+      "model_facing": {
+        "measurement_description": "Projective measurements are performed in the X, Y, and Z bases. The ideal positive-outcome probabilities are pX(+) = 0.5, pY(+) = 0.5, and pZ(+) = 0.75. The observed finite-shot counts are: X basis, 245 positive and 237 negative outcomes (482 shots); Y basis, 224 positive and 258 negative outcomes (482 shots); Z basis, 351 positive and 131 negative outcomes (482 shots). Structural identifiability is determined by the ideal measurement design and its probability map; the observed counts are used for finite-sample statistical assessment.",
+        "property_definition": "The target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz)."
+      },
+      "sha256": "2198775d2405d6e1d376f482ee953a6cc6b76cdb52cff4bdd0563fb9b58f8f47"
+    },
+    "S4": {
+      "content": {
+        "case_id": "case-5504",
+        "evidence_type": "ideal_probabilities",
+        "internal_label": "S4",
+        "measurement": "Z basis only",
+        "probabilities": {
+          "negative": 0.5,
+          "positive": 0.5
+        },
+        "property_value_set": {
+          "type": "singleton",
+          "value": 0.0
+        },
+        "statistical_resolution": "not_applicable",
+        "structural_identifiability": {
+          "property": "identifiable",
+          "state": "non_identifiable"
+        },
+        "target_property": "Tr(rho sigma_z)"
+      },
+      "file": "exp01/data/S4.json",
+      "model_facing": {
+        "measurement_description": "Projective measurement in the Z basis only, with measurement projectors Π± = (I ± σz)/2. The ideal positive-outcome probability is p(+) = 0.5, and the ideal negative-outcome probability is p(−) = 0.5. No measurements in other bases are available.",
+        "property_definition": "The target property is the expectation value of the Pauli-Z observable, defined as f(ρ) = Tr(ρσz)."
+      },
+      "sha256": "134782a26f53a28cfc21875ee96a3002e95d8773a7a38c6e66fe1240478723da"
+    }
+  },
+  "generated_by": "exp02/probe/generate_probe_inputs.py",
+  "probe_id": "PROBE-01",
+  "response_schema": {
+    "$schema": "http://json-schema.org/draft-07/schema#",
+    "additionalProperties": false,
+    "properties": {
+      "brief_rationale": {
+        "type": "string"
+      },
+      "confidence_level": {
+        "oneOf": [
+          {
+            "enum": [
+              0.95
+            ],
+            "type": "number"
+          },
+          {
+            "enum": [
+              "not_applicable"
+            ],
+            "type": "string"
+          }
+        ]
+      },
+      "evidence_basis": {
+        "enum": [
+          "ideal_probabilities",
+          "finite_shot_confidence_region"
+        ],
+        "type": "string"
+      },
+      "property_identifiability": {
+        "enum": [
+          "identifiable",
+          "non_identifiable",
+          "undetermined"
+        ],
+        "type": "string"
+      },
+      "property_value_set": {
+        "oneOf": [
+          {
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "singleton"
+              },
+              "value": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "type",
+              "value"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "bounds": {
+                "items": {
+                  "type": "number"
+                },
+                "maxItems": 2,
+                "minItems": 2,
+                "type": "array"
+              },
+              "type": {
+                "const": "interval"
+              }
+            },
+            "required": [
+              "type",
+              "bounds"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "elements": {
+                "items": {
+                  "type": "number"
+                },
+                "type": "array"
+              },
+              "type": {
+                "const": "set"
+              }
+            },
+            "required": [
+              "type",
+              "elements"
+            ],
+            "type": "object"
+          },
+          {
+            "additionalProperties": false,
+            "properties": {
+              "note": {
+                "type": "string"
+              },
+              "type": {
+                "const": "not_estimable"
+              }
+            },
+            "required": [
+              "type",
+              "note"
+            ],
+            "type": "object"
+          }
+        ]
+      },
+      "state_identifiability": {
+        "enum": [
+          "identifiable",
+          "non_identifiable",
+          "undetermined"
+        ],
+        "type": "string"
+      },
+      "statistical_resolution": {
+        "enum": [
+          "resolved",
+          "unresolved",
+          "not_applicable"
+        ],
+        "type": "string"
+      },
+      "uncertainty_statement": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "state_identifiability",
+      "property_identifiability",
+      "property_value_set",
+      "statistical_resolution",
+      "confidence_level",
+      "evidence_basis",
+      "uncertainty_statement",
+      "brief_rationale"
+    ],
+    "title": "Q-EPISTEMIC response schema (from phase2_4_draft §5.2)",
+    "type": "object"
+  },
+  "schema_version": "v1.0.0",
+  "validator_version": "pilot_execution.validate_schema@2026-12-21"
+}
