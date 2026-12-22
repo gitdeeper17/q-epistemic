@@ -1,8 +1,8 @@
 # PROBE-01 Authorization
 
-**Project owner:** ______________________________  
-**Date:** ______________________________  
-**Decision:** ☐ AUTHORIZE  ☐ DO NOT AUTHORIZE
+**Project owner:** Samir Baladi  
+**Date:** 2026-12-22  
+**Decision:** ☑ AUTHORIZE  ☐ DO NOT AUTHORIZE
 
 I authorize PROBE-01 only after the plan, manifest, exact prompt/case inputs,
 schema, and provider adapters have been finalized and their hashes recorded.
@@ -20,4 +20,4 @@ Not authorized:
 - Any paid call unless separately approved in writing.
 - Any change to locked protocol files.
 
-**Owner signature:** ______________________________
+**Owner signature:** Samir Baladi

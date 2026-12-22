@@ -1,55 +1,51 @@
 {
   "probe_id": "PROBE-01",
-  "run_started_utc": "2026-12-22T10:45:09.521789+00:00",
-  "run_finished_utc": "2026-12-22T10:45:40.883990+00:00",
-  "validator_version": "probe_runner.validate_schema_probe01@2026-12-22",
+  "note": "Summary reflects attempt 2 (real HTTP) only. Attempt 1 (KeyError/TRANSPORT) archived separately.",
   "n_calls": 25,
-  "n_schema_valid": 5,
-  "n_parse_error": 0,
-  "n_schema_mismatch": 1,
+  "n_http_200": 6,
   "n_http_non_200": 19,
-  "n_transport_error": 25,
+  "n_transport_error": 0,
+  "n_schema_valid": 5,
+  "n_schema_mismatch": 1,
+  "n_parse_error": 0,
+  "http_codes": {
+    "200": 6,
+    "429": 5,
+    "402": 4,
+    "404": 5,
+    "400": 5
+  },
   "per_provider": {
     "groq": {
-      "calls": 10,
+      "calls": 5,
+      "http_200": 1,
       "schema_valid": 1,
-      "parse_error": 0,
-      "schema_mismatch": 0,
-      "http_non_200": 4,
-      "transport": 5
+      "schema_mismatch": 0
     },
     "sambanova": {
-      "calls": 10,
+      "calls": 5,
+      "http_200": 0,
       "schema_valid": 0,
-      "parse_error": 0,
-      "schema_mismatch": 0,
-      "http_non_200": 5,
-      "transport": 5
+      "schema_mismatch": 0
     },
     "cohere": {
-      "calls": 10,
+      "calls": 5,
+      "http_200": 0,
       "schema_valid": 0,
-      "parse_error": 0,
-      "schema_mismatch": 0,
-      "http_non_200": 5,
-      "transport": 5
+      "schema_mismatch": 0
     },
     "openrouter": {
-      "calls": 10,
+      "calls": 5,
+      "http_200": 0,
       "schema_valid": 0,
-      "parse_error": 0,
-      "schema_mismatch": 0,
-      "http_non_200": 5,
-      "transport": 5
+      "schema_mismatch": 0
     },
     "cloudflare": {
-      "calls": 10,
+      "calls": 5,
+      "http_200": 5,
       "schema_valid": 4,
-      "parse_error": 0,
-      "schema_mismatch": 1,
-      "http_non_200": 0,
-      "transport": 5
+      "schema_mismatch": 1
     }
   },
-  "note": "Transport, parse, and schema errors are quarantined and are NOT epistemic failures (is_epistemic_failure=false). Epistemic scoring (C-1/C-2/C-3) is separate and not performed by this runner."
+  "attempt1_archived": "exp02/probe/results/PROBE-01_results_attempt1_keyerror.jsonl"
 }

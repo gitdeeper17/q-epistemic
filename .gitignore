@@ -61,3 +61,5 @@ keys.env
 upload_qepistemic.py
 ATTEMPT-03_CAPACITY_ASSESSMENT_v0.0.1.md.bak
 q-epistemic.zip
+*.bak
+*.bak.*
