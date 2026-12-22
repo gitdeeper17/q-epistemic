@@ -26,6 +26,27 @@
 [![Figures](https://img.shields.io/badge/figures-9-blue)](#figures)
 [![ATTEMPT-03](https://img.shields.io/badge/ATTEMPT--03-not%20authorized-red)](#open-questions)
 
+
+> [!NOTE]
+> **Latest release: v0.2.0 (2026-12-22)** — [DOI 10.5281/zenodo.25524326](https://doi.org/10.5281/zenodo.25524326)
+>
+> **Paper v0.2.0:** *Schema Validity Is Not Semantic Accuracy: Evidence from Structured LLM Outputs on Quantum Measurement Uncertainty* — 20 pages, 25 references. [PDF](paper/v0.2.0/QEPISTEMIC_PAPER_v0.2.0.pdf)
+>
+> **What's new in v0.2.0:**
+>
+> - **PROBE-01** (25 calls, 5 providers): Cloudflare 5/5 HTTP 200, 4/5 schema_valid. Groq 1/5 HTTP 200. SambaNova / Cohere / OpenRouter: 0/5 (provider-side failures).
+> - **PROBE-02** (10 calls, 2 providers, 12s throttle): Cloudflare 5/5 HTTP 200, 4/5 schema_valid (deterministic with PROBE-01). Groq 2/5 HTTP 200, 1/5 schema_valid, 1 TRUNCATION_CUTOFF, 3 × 429.
+> - **Central finding (F1):** schema validity is not semantic accuracy. Cloudflare's 4/5 schema_valid responses include 3 that are semantically wrong (calls 21, 23, 25) and 1 that is correct (call 24).
+> - **New failure mode (F2):** Reasoning Budget Exhaustion (TRUNCATION_CUTOFF) — Groq call 7 (S2) produced 2000 reasoning tokens and 0 content tokens, `finish_reason: "length"`. This is **not** malformed JSON.
+> - **Cloudflare determinism (F3):** schema_valid results match exactly across PROBE-01 and PROBE-02 for all 5 slots.
+> - **Provider heterogeneity (F4):** 4 of 5 providers produced zero HTTP 200 in PROBE-01.
+> - **Four-layer failure taxonomy:** Transport / Generation / Schema / Semantic.
+> - **Reports:** `PROBE-01_REPORT_v1.md`, `PROBE-01_PROVIDER_TRIAGE_v1.md`, `PROBE-02_FAILURE_TAXONOMY_v1.md`, `PROBE-02_REPORT_v1.md`.
+> - **Paper:** 20 pages, 25 references, A4. DOI [10.5281/zenodo.25524326](https://doi.org/10.5281/zenodo.25524326).
+> - **ATTEMPT-03:** not authorized. **PROBE-03a / PROBE-03b:** proposed, not authorized.
+> - **No amendments to the locked protocol.** All v0.0.1 results preserved unchanged.
+>
+> **Non-claims (from the paper, verbatim):** We do NOT claim that any provider is permanently unusable; that any provider is "broken"; epistemic correctness for any response where semantic accuracy was not manually evaluated; that the four layers can be merged into a single success rate; that PROBE-01 results are reclassified; that comprehension is inferred from reasoning token count; that ATTEMPT-03 is feasible; a general capability gap for LLMs outside the frozen prompts, tolerances, and sampling budgets used here; or that schema_valid implies semantic accuracy.
 </div>
 
 ---
