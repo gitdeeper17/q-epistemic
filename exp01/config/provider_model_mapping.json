@@ -1,0 +1,127 @@
+{
+  "version": "0.2.0",
+  "date": "2026-12-22",
+  "status": "PENDING_VALIDATION",
+  "amendment": "001",
+  "note": "SambaNova capacity: 12,000 RPD per documentation — verified only after a probe. No probe performed in this amendment.",
+  "strata": {
+    "A": {
+      "description": "Original models, if available free",
+      "entries": [
+        {
+          "slot": 4,
+          "provider": "groq",
+          "model_id": "qwen/qwen3.8-27b",
+          "original_protocol": true,
+          "free_tier": true,
+          "rpm": 10,
+          "rpd": 100,
+          "tpm": 8000,
+          "tpd": 200000,
+          "verified": true,
+          "verified_from": "official_docs"
+        }
+      ]
+    },
+    "B": {
+      "description": "Free alternative models",
+      "entries": [
+        {
+          "slot": "TBD",
+          "provider": "sambanova",
+          "model_id": "gpt-oss-120b",
+          "original_protocol": false,
+          "free_tier": true,
+          "rpm": 60,
+          "rpd": 12000,
+          "tpd": 20000000,
+          "verified": false,
+          "verified_from": "official_docs",
+          "note": "Free tier — capacity NOT verified by probe"
+        },
+        {
+          "slot": "TBD",
+          "provider": "cohere",
+          "model_id": "command-r-plus",
+          "original_protocol": false,
+          "free_tier": true,
+          "rpm": 20,
+          "rpd": 33,
+          "monthly_cap": 1000,
+          "verified": false,
+          "verified_from": "official_docs"
+        },
+        {
+          "slot": "TBD",
+          "provider": "openrouter",
+          "model_id": "meta-llama/llama-3.3-70b:free",
+          "original_protocol": false,
+          "free_tier": true,
+          "rpm": 20,
+          "rpd": 50,
+          "verified": false,
+          "verified_from": "official_docs"
+        }
+      ]
+    },
+    "C": {
+      "description": "Models requiring a different execution interface",
+      "entries": [
+        {
+          "slot": "TBD",
+          "provider": "cloudflare",
+          "model_id": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+          "original_protocol": false,
+          "free_tier": true,
+          "unit": "neurons/day",
+          "limit": 10000,
+          "verified": false,
+          "verified_from": "official_docs",
+          "note": "Neurons-based — not RPM/RPD — different execution interface"
+        }
+      ]
+    }
+  },
+  "original_protocol_models": [
+    {
+      "slot": 0,
+      "provider": "openai",
+      "model_id": "gpt-6.3-astra",
+      "free_tier": false
+    },
+    {
+      "slot": 1,
+      "provider": "anthropic",
+      "model_id": "claude-opus-5-5",
+      "free_tier": false
+    },
+    {
+      "slot": 2,
+      "provider": "google",
+      "model_id": "gemini-4-hydrogen",
+      "free_tier": false,
+      "note": "Not available in Gemini Express Mode"
+    },
+    {
+      "slot": 4,
+      "provider": "groq",
+      "model_id": "qwen/qwen3.8-27b",
+      "free_tier": true
+    },
+    {
+      "slot": 5,
+      "provider": "mistral",
+      "model_id": "mistral-medium-3-5",
+      "free_tier": false
+    }
+  ],
+  "constraints": {
+    "zero_cost": true,
+    "original_models_priority": true,
+    "alternative_models_separate": true,
+    "no_automatic_merge": true,
+    "independence_unit": "slot",
+    "schema_valid_assumed": false,
+    "sambanova_capacity_verified": false
+  }
+}
